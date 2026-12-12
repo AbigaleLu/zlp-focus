@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>实谱对照 · ZLP Focus</title>
+  <link rel="stylesheet" href="../shared/layout.css?v=1">
+  <link rel="stylesheet" href="./spectra.css">
+  <script defer src="../shared/model.js"></script>
+  <script defer src="../shared/ui.js?v=1"></script>
+  <script defer src="./dm.js"></script>
+  <script defer src="./data.js"></script>
+  <script defer src="./spectra.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="mast"></header>
+<main>
+  <section class="paper pad bench">
+    <article class="chart">
+      <div class="title-row">
+        <h1>零损峰对照</h1>
+        <div class="view">
+          <div class="seg" role="group" aria-label="显示能轴">
+            <button id="native" aria-pressed="true">原始能轴</button>
+            <button id="align" aria-pressed="false">峰顶对齐</button>
+          </div>
+          <label class="switch"><input id="log" type="checkbox">对数</label>
+        </div>
+      </div>
+      <dl class="metrics" aria-live="polite">
+        <div><dt>A 半高宽</dt><dd><b id="a-val" class="blue"></b><small>eV</small></dd></div>
+        <div><dt>B 半高宽</dt><dd><b id="b-val" class="orange"></b><small>eV</small></dd></div>
+        <div><dt>差值 B − A</dt><dd><b id="difference"></b><small>eV</small></dd></div>
+      </dl>
+      <div class="row plot-info">
+        <div class="legend"><span id="legend-a"><i></i>A</span><span id="legend-b"><i class="dash" style="--swatch:#b75d20"></i>B</span></div>
+        <span class="small">归一化强度</span>
+      </div>
+      <div class="canvas-box">
+        <canvas id="trace" role="slider" aria-label="谱线游标，点击或按左右键读取归一化强度" tabindex="0"></canvas>
+        <p id="empty" hidden>选择文件或粘贴能量与强度两列数据。</p>
+      </div>
+      <div class="row cursor">
+        <div class="inline digits"><span id="cursor-e"></span><b class="blue" id="cursor-a"></b><b class="orange" id="cursor-b"></b></div>
+        <span class="small" id="axis-title">能量损失 / eV</span>
+      </div>
+      <div class="hint" id="summary"></div>
+    </article>
+    <aside class="inputs">
+      <div class="title-row">
+        <h2>谱线来源</h2><button class="quiet" id="demo">恢复示例</button>
+      </div>
+      <div class="sources">
+        <section class="source" id="slot-a" aria-label="谱线 A">
+          <div class="filename"><b class="tag blue">A</b><strong id="name-a"></strong><button class="quiet" aria-label="移除 A" id="remove-a">移除</button></div>
+          <p id="info-a" class="small"></p>
+          <div class="row">
+            <input id="file-a" type="file" accept=".csv,.tsv,.txt,.dat,.msa,.emsa,.dm3,.dm4" hidden>
+            <button id="pick-a" aria-label="选择 A 文件">选择文件</button>
+            <button id="paste-a" aria-label="粘贴 A 数据">粘贴数据</button>
+          </div>
+        </section>
+        <section class="source" id="slot-b" aria-label="谱线 B">
+          <div class="filename"><b class="tag orange">B</b><strong id="name-b"></strong><button class="quiet" aria-label="移除 B" id="remove-b">移除</button></div>
+          <p id="info-b" class="small"></p>
+          <div class="row">
+            <input id="file-b" type="file" accept=".csv,.tsv,.txt,.dat,.msa,.emsa,.dm3,.dm4" hidden>
+            <button id="pick-b" aria-label="选择 B 文件">选择文件</button>
+            <button id="paste-b" aria-label="粘贴 B 数据">粘贴数据</button>
+          </div>
+        </section>
+      </div>
+      <p class="small format">可拖入 CSV、TXT、MSA 或带能轴的 DM3 / DM4 单谱。文件只在本机解析。</p>
+      <p id="import-error" class="warning" role="alert" hidden></p>
+      <div class="analysis rule">
+        <div class="row">
+          <label for="baseline">基线</label>
+          <select id="baseline"><option value="none">不扣除</option><option value="linear">两端直线</option></select>
+        </div>
+        <div class="row">
+          <label for="window">分析窗口</label>
+          <select id="window"><option value="peak">各自峰顶附近</option><option value="zero">0 eV 附近</option><option value="all">全谱</option></select>
+        </div>
+        <div class="row" id="radius-row">
+          <label for="radius">半宽</label>
+          <div class="inline"><label class="switch"><input type="checkbox" id="auto" checked>自动</label>
+            <input type="number" min="0.000001" step="any" id="radius" value="2" disabled> eV</div>
+        </div>
+      </div>
+    </aside>
+  </section>
+  <section class="results" aria-labelledby="results-title">
+    <div class="title-row"><h2 id="results-title">窗口内读数</h2><span class="small">能量单位 eV · 峰顶和质心保留原始能轴</span></div>
+    <table>
+      <thead><tr><th>指标</th><th class="blue">A</th><th class="orange">B</th><th>B − A</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+  </section>
+  <div id="quality" hidden class="warning" role="status"></div>
+</main>
+<footer class="foot"><span>示例为教学模拟 · 导入实谱前请核对能轴单位、饱和和背景。</span></footer>
+</div>
+<dialog id="paste" aria-labelledby="paste-title">
+  <div class="title-row"><h2 id="paste-title">粘贴单谱</h2><button id="cancel">取消</button></div>
+  <div class="prose stack">
+    <p>第一列为能量损失 (eV)，第二列为强度。支持逗号、制表符、空格或分号分隔，至少 7 行。</p>
+    <textarea id="raw" rows="9" spellcheck="false" aria-label="单谱数据" placeholder="energy_eV,intensity&#10;-0.4,12&#10;-0.3,25&#10;-0.2,68"></textarea>
+    <p id="paste-error" class="warning" role="alert" hidden></p>
+    <div class="row"><button id="example">填入示例</button><button id="apply" class="primary">载入数据</button></div>
+  </div>
+</dialog>
+<dialog id="choose" aria-labelledby="column-title">
+  <div class="title-row"><h2 id="column-title">选择分区读谱的强度列</h2><button id="column-cancel">取消</button></div>
+  <div class="prose stack"><p id="target"></p><div class="inline"><button data-column="1">选区</button><button data-column="2">全高</button><button data-column="3">对称区</button></div></div>
+</dialog>
+<dialog id="help" aria-labelledby="help-title">
+  <div class="title-row"><h2 id="help-title">实谱对照与测量口径</h2><button id="close">关闭</button></div>
+  <div class="prose">
+    <h3>导入单谱</h3>
+    <p>A 和 B 可以分别加载。文件不会发送到服务器，刷新后清空。两列文本按能量损失、强度排列，允许一行表头、倒序、科学计数法。无单位时按 eV。也可读取「分区读谱」导出的 CSV，再选择强度列。</p>
+    <p>支持带 XUNITS 的 EMSA/MAS 单谱，XY 以第一列为准，Y 需要 OFFSET 与 XPERCHAN。DM3 / DM4 为实验性只读支持，要求唯一的一维实数单谱、明确的能量标定和单位。请先从谱像中提取单谱。文本最多 4 MB，DM 最多 16 MB，每谱 7–65,536 点。能轴需单调，间隔相对偏差不超过 0.1%。</p>
+    <h3>分析窗口与基线</h3>
+    <p>默认以每条原始谱的最高通道为中心。自动半宽在两谱中取相同值，至少 1.6 eV、8 个通道宽和原始半高宽的 4 倍，向上取整至 0.1 eV。可取消自动，手动输入半宽。如果最高峰来自其他信号，可改为以 0 eV 为中心，收窄窗口再核对。</p>
+    <p>默认不扣基线。选择两端直线时，用分析窗两端各 5% 的数据（至少 2 点）取能量和强度中位数，连接后逐点扣除。确保两端无其他信号。窗口和基线会显著影响弱尾。</p>
+    <h3>读数与导出</h3>
+    <p>峰顶取扣基线后的最高通道，FWHM 按两侧最近半高交点线性插值。交点不全时不报宽度。显示曲线、质心和 90% 宽度将负值按零处理，以通道强度加权。90% 宽度为第 95 与第 5 百分位之差，通道内按均匀分布估计。</p>
+    <p>两谱按各自峰高归一。对齐只平移显示，按峰顶通道对齐到 0 eV。对数显示下限为 0.001。图上拖动游标可读线性插值强度。导出文件保留各自的原始能轴、原始强度、带符号扣底值、归一化值、基线与窗口参数。窗口外读数留空。</p>
+    <p>默认 A 是原版混合案例，B 为相同采集条件下几何残差归零的模拟谱。两条示例采用相同的 ±4 eV 能轴，模型无信号处为零。此工具不做去卷积，不能只凭一维峰形反推调焦参数。见<a href="https://hyperspy.org/rosettasciio/supported_formats/msa.html" rel="noopener" target="_blank">EMSA 格式说明</a>与<a href="https://www3.ntu.edu.sg/home/cbb/info/dmformat/index.html" rel="noopener" target="_blank">DM 文件结构</a>。</p>
+  </div>
+</dialog>
+</body>
+</html>

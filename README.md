@@ -1,4 +1,8 @@
-# ZLP Focus
+# ZLP Focus · 实谱对照
+
+[直接体验实谱对照](https://abigalelu.github.io/zlp-focus/lab/spectra/) · [本分支说明](lab/spectra/README.md)
+
+下载本分支后，打开 `lab/spectra/index.html`。下方为保留的原版入口。
 
 用于理解 GIF 调焦与二维零损峰的交互式教学模拟器。
 
