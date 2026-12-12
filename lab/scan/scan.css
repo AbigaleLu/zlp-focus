@@ -1,0 +1,98 @@
+.workbench {display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,3vw,54px)}
+.field,.response {display:flex;flex-direction:column;gap:13px}
+.map-area {position:relative;flex:1;min-height:310px}
+#surface {width:100%;height:100%;position:absolute;inset:0;cursor:crosshair}
+.loading {display:flex;flex-direction:column;gap:10px;justify-content:center;align-items:center;position:absolute;inset:0;background:#f1f3f5b5;border-radius:14px;color:#425870;font-size:14px;backdrop-filter:blur(4px)}
+progress {height:9px;width:62%;max-width:235px}
+.scale {display:flex;gap:10px;align-items:center;justify-content:center;min-height:18px}
+.scale span {white-space:nowrap;font-family:var(--digits)}
+.key {width:45%;position:relative}
+#scale {width:100%;height:10px;border-radius:4px}
+#midpoint {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);font-size:12px;padding:0 6px;border-radius:5px}
+.switches label {color:var(--muted)}
+.switches select {color:var(--ink);font-weight:550}
+.metrics [id^="delta-"] {font:500 13px/1.35 var(--digits);margin-top:5px;color:var(--muted)}
+.metrics [id^="delta-"].decrease {color:var(--green)}
+.metrics [id^="delta-"].increase {color:var(--orange)}
+.plots {display:grid;grid-template-columns:0.73fr 1.27fr;gap:16px;margin-block:auto;align-items:center}
+.plots figure {min-width:0}
+.plots figcaption {text-align:center;margin-top:3px}
+#trace,#beam {height:clamp(145px,22svh,260px)}
+#beam {border-radius:11px;background:#090c10}
+.adjusters {display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.adjusters label {display:flex;align-items:center;gap:10px;font:600 16px var(--digits)}
+.adjusters output {color:var(--blue);font-size:15px;min-width:48px;text-align:right}
+.adjusters input {flex:1;width:40px}
+.history .inline {gap:6px}
+.history button {background:var(--soft)}
+.compare {display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;padding:0 6px}
+.compare p {margin-top:4px}
+.choices {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.choices button {display:grid;text-align:left;justify-content:stretch;grid-template-columns:auto 1fr;gap:2px 6px;padding:12px 16px;border-radius:14px;min-height:74px}
+.choices b {font:620 clamp(17px,1.52vw,22px) var(--digits);letter-spacing:-.03em;justify-self:end}
+.choices small {grid-column:1/-1;font-weight:450}
+.choices button.active {border-color:#9bbbdc;background:#eef5fc}
+.choices button.active b {color:var(--blue)}
+.more {padding-block:0 3px}
+.more .inline {gap:7px}
+@media(min-width:941px) and (max-height:840px) {
+  .mast {min-height:60px;padding-block:9px}
+  .workbench {padding-block:16px}
+  .map-area {min-height:266px}
+  main {gap:11px}
+  .field,.response {gap:9px}
+  .history {padding-top:10px}
+  #trace,#beam {height:clamp(120px,20svh,166px)}
+  .choices button {padding-block:9px;min-height:64px}
+}
+@media(max-width:1060px) {
+  .workbench {gap:22px}
+  .seg button {padding-inline:9px}
+  .compare {gap:14px;padding:0}
+  .choices button {padding:10px}
+  .choices button span {font-size:13px}
+  .choices small {font-size:12px}
+  .adjusters {gap:12px}
+  .adjusters label {gap:5px}
+}
+@media(max-width:900px) {
+  .workbench {grid-template-columns:1fr;gap:18px}
+  .field,.response {gap:10px}
+  .response {padding-top:14px;border-top:1px solid var(--line)}
+  .map-area {min-height:clamp(220px,32svh,335px)}
+  .compare {grid-template-columns:1fr;gap:10px}
+  .compare>div:first-child {display:flex;align-items:center;justify-content:space-between}
+  .compare p {margin:0}
+}
+@media(max-width:680px){
+  .choices {gap:6px}
+  .choices button {display:flex;flex-direction:column;align-items:center;gap:4px;white-space:normal;text-align:center;padding:11px 3px}
+  .choices small {line-height:1.55;max-width:77px}
+  .choices b {font-size:17px}
+  .field {gap:6px}
+  .field h1 {font-size:18px}
+  .seg button {font-size:12px;padding-inline:8px}
+  .switches select {padding:6px}
+  .switches .inline {gap:6px}
+  .legend {gap:10px}
+  .legend i {width:16px}
+  .plots {gap:6px;grid-template-columns:.75fr 1.25fr}
+  #beam,#trace {height:clamp(115px,16svh,175px)}
+  .metrics [id^="delta-"] {font-size:12px}
+  .adjusters {grid-template-columns:1fr;gap:3px}
+  .adjusters label {gap:10px}
+  .history {padding-top:8px;gap:5px}
+  .history button {font-size:13px;padding:6px 9px}
+  .history .inline {gap:4px}
+  .workbench {gap:12px}
+  .more .filters,.more .inline {width:100%;justify-content:space-between}
+  .more .inline button {flex:1}
+}
+@media(max-width:389px) {
+  .field h1 {font-size:16px}
+  .seg button {padding-inline:5px}
+  .switches .inline {font-size:12px;gap:4px}
+  .switches select {font-size:13px}
+  .history button {padding-inline:6px}
+  .history .small {font-size:11px}
+}
