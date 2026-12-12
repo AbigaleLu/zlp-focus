@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>双轴扫描 · ZLP Focus</title>
+  <link rel="stylesheet" href="../shared/layout.css?v=1">
+  <link rel="stylesheet" href="./scan.css">
+  <script defer src="../shared/model.js"></script>
+  <script defer src="../shared/ui.js?v=1"></script>
+  <script defer src="./grid.js"></script>
+  <script defer src="./scan.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="mast"></header>
+<main>
+  <section class="workbench paper pad" aria-label="双轴扫描与调焦轨迹">
+    <article class="field">
+      <div class="title-row">
+        <h1>调焦地图</h1>
+        <div class="seg" id="objectives" role="group" aria-label="地图着色指标">
+          <button data-k="fw" aria-pressed="true">FWHM</button>
+          <button data-k="w90" aria-pressed="false">90% 宽度</button>
+          <button data-k="rms" aria-pressed="false">几何 σ</button>
+        </div>
+      </div>
+      <div class="map-area">
+        <canvas id="surface" tabindex="0" role="group" aria-label="调焦地图。点击或拖动选点，方向键按网格步长微调，Shift 配合方向键每次调整 0.01。"></canvas>
+        <div class="loading" id="loading"><span id="status" role="status">计算 21 × 21 个采样点</span><progress id="progress" max="21" value="0"></progress></div>
+      </div>
+      <div class="scale small"><span id="minimum"></span><div class="key"><canvas id="scale" aria-hidden="true"></canvas><span id="midpoint"></span></div><span id="maximum"></span></div>
+      <div class="row switches">
+        <label class="inline">扫描轴<select id="pair">
+          <option value="01">FX × FY</option><option value="23">SX × SY</option>
+          <option value="02">FX × SX</option><option value="13">FY × SY</option>
+          <option value="03">FX × SY</option><option value="12">FY × SX</option>
+        </select></label>
+        <div class="seg" id="range" role="group" aria-label="扫描范围">
+          <button id="wide" aria-pressed="true">全局</button>
+          <button id="fine" aria-pressed="false">局部精扫</button>
+        </div>
+      </div>
+    </article>
+    <article class="response">
+      <div class="title-row">
+        <h2>选点响应</h2>
+        <div class="legend"><span><i></i>当前</span><span><i class="dash" style="--swatch:#ab6129"></i>起点</span>
+          <label class="switch"><input type="checkbox" id="log">对数</label>
+        </div>
+      </div>
+      <dl class="metrics" id="values" aria-live="polite">
+        <div><dt>FWHM</dt><dd><b id="fw"></b><small>eV</small></dd><dd id="delta-fw"></dd></div>
+        <div><dt>90% 宽度</dt><dd><b id="w90"></b><small>eV</small></dd><dd id="delta-w90"></dd></div>
+        <div><dt>几何 σ</dt><dd><b id="rms"></b><small>eV</small></dd><dd id="delta-rms"></dd></div>
+      </dl>
+      <div class="plots">
+        <figure><canvas id="beam" role="img" aria-label="当前选点的二维零损峰"></canvas><figcaption class="small" id="zoom"></figcaption></figure>
+        <figure><canvas id="trace" role="img" aria-label="当前与起点的全高积分谱"></canvas><figcaption class="small">全高积分谱 · 能量损失 / eV</figcaption></figure>
+      </div>
+      <div id="sliders" class="adjusters"></div>
+      <div class="row history rule">
+        <span class="small" id="step"></span>
+        <div class="inline"><button id="undo">后退</button><button id="redo">前进</button><button id="home">回到起点</button></div>
+      </div>
+    </article>
+  </section>
+  <section class="compare" aria-label="各指标最小点">
+    <div><h2>比较最小点</h2><p class="small">点击任一指标试调</p></div>
+    <div class="choices" id="choices">
+      <button data-k="fw" disabled><span>FWHM</span><b>计算中</b><small></small></button>
+      <button data-k="w90" disabled><span>90% 宽度</span><b>计算中</b><small></small></button>
+      <button data-k="rms" disabled><span>几何 σ</span><b>计算中</b><small></small></button>
+    </div>
+  </section>
+  <div class="hint" id="insight">拖动地图上的圆点。蓝色越深，所选指标的数值越小。</div>
+  <div class="warning" id="warning" role="status" hidden></div>
+  <div class="row more">
+    <div class="filters">
+      <label>色散<select id="d"></select></label>
+      <label>光阑<select id="D"></select></label>
+      <span class="small" id="fixed"></span>
+    </div>
+    <div class="inline">
+      <button id="reset">载入混合案例</button><button id="pin">设为新起点</button>
+    </div>
+  </div>
+</main>
+<footer class="foot"><span>教学模拟 · 地图只搜索当前两轴，数值不能直接写入 GMS。</span></footer>
+</div>
+<dialog id="help" aria-labelledby="help-title">
+  <div class="title-row"><h2 id="help-title">怎样使用双轴扫描？</h2><button id="close">关闭</button></div>
+  <div class="prose">
+    <h3>试试看，最窄的主峰是否也有最短的拖尾？</h3>
+    <p>载入混合案例，保持 FX × FY。先点击「比较最小点」中的 FWHM，再点 90% 宽度。看黑底峰图和橙色起点谱，勾选对数可放大弱尾。上方三个选项只改变地图着色，下方的三个按钮会实际移动选点。</p>
+    <h3>读图和操作</h3>
+    <p>横轴是所选组合的第一项，纵轴是第二项。蓝点为当前，橙点为起点，空心圈为所选指标在网格上的最小点。拖动或按方向键按网格选点。滑块和 Shift 加方向键可按 0.01 细调。每次松手记录一步，后退和前进可回看路径。</p>
+    <p>全局扫描从 −1 到 +1，步长 0.10。局部精扫在当前点附近取宽 0.40 的窗口，步长 0.02，靠近边界时向内平移。再次点精扫会重新居中。当前读数使用原模型独立求值，可能优于网格最小值。</p>
+    <p>换扫描轴会固定另外两项，保留已有调节路径，地图只画与该平面一致的连续段。修改色散或光阑时，按新条件重设起点。导出文件中 grid 是当前地图，path 是当前步骤以前的路径，包含起点。地图采用平方根色阶，放大小数值之间的差异。颜色在采样点间插值，只用于显示。</p>
+    <h3>三种指标</h3>
+    <p>FWHM 取主峰最近半高交点之间的距离。90% 宽度取累计信号第 95 与第 5 百分位之差。几何 σ 为入口圆孔上能量偏差的标准差，不含源宽和相机展宽。对数图下限为峰高的千分之一。宽度均以 eV 表示。</p>
+    <p>网格共 21 × 21 点。每点与原版相同，采用 152 × 152 圆孔采样，源 FWHM 0.30 eV，相机 σ 0.70 ch，漂移为零。只启用 FX、FY、SX、SY。相同最小值优先标出靠近起点的采样点。没有求解设备电流或实机焦点。见<a href="../../desktop/index.html" target="_blank" rel="noopener">原版计算说明</a>。</p>
+  </div>
+</dialog>
+</body>
+</html>

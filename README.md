@@ -1,4 +1,8 @@
-# ZLP Focus
+# ZLP Focus · 双轴扫描
+
+[直接体验双轴扫描](https://abigalelu.github.io/zlp-focus/lab/scan/) · [本分支说明](lab/scan/README.md)
+
+下载本分支后，打开 `lab/scan/index.html`。下方为保留的原版入口。
 
 用于理解 GIF 调焦与二维零损峰的交互式教学模拟器。
 
