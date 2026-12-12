@@ -1,0 +1,95 @@
+.scope {display:grid;grid-template-columns:1fr 1.12fr;gap:18px clamp(24px,3vw,48px)}
+.detector,.profile {display:flex;flex-direction:column;gap:13px}
+#beam {cursor:ns-resize;background:#080b0f;height:clamp(242px,35vh,410px);border-radius:14px}
+.axis {display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding-top:6px}
+.axis span {flex:1;text-align:center}
+.axis span:first-child {text-align:left}
+.axis span:last-child {text-align:right}
+.band {gap:8px}
+.band label:first-child {flex:1}
+.band output {width:48px}
+#rows {width:clamp(75px,9vw,180px);flex:1;max-width:230px}
+.profile {gap:12px}
+#trace {flex:1;height:1px;min-height:145px}
+.readout {min-height:30px}
+.explain {grid-column:1/-1;display:grid;align-items:center;grid-template-columns:1fr 1.12fr;gap:clamp(24px,3vw,48px)}
+.bar {height:9px;background:#d6d1c7;border-radius:4px;overflow:hidden;margin:9px 0 6px}
+#between {height:100%;margin-left:auto;background:#4279b6}
+#hint {font-weight:560}
+#observation {margin-top:5px}
+.controls {display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:clamp(24px,3vw,48px);padding:3px clamp(18px,1.8vw,26px)}
+.controls .stack {gap:12px}
+#cases {gap:6px;justify-content:flex-start}
+#cases button {padding:6px clamp(7px,.8vw,14px)}
+#dials {display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.dial {text-align:center;display:grid;gap:3px;justify-items:center;align-content:center}
+.dial canvas {cursor:ns-resize;max-width:clamp(78px,13.2vh,138px);aspect-ratio:1;border-radius:50%}
+.dial label {font:640 17px var(--digits);cursor:pointer}
+.dial input {border:none;background:none;min-height:29px;font-size:17px}
+.dial input:hover,.dial input:focus {background:var(--paper)}
+@media(max-width:1020px) and (min-width:801px) {
+  .scope,.controls,.explain {grid-template-columns:.94fr 1.06fr;column-gap:18px}
+  .legend {gap:8px}
+  .legend i {width:17px}
+  #cases button {font-size:13px;padding:5px 7px}
+}
+@media(max-width:800px){
+  .scope,.explain,.controls {grid-template-columns:minmax(0,1fr);gap:15px}
+  .profile,.detector {gap:9px}
+  .profile {padding-top:12px;border-top:1px solid var(--line)}
+  #beam {height:clamp(160px,24svh,270px)}
+  #trace {height:185px;flex:auto}
+  .controls {padding:0 6px}
+  .controls .stack {gap:8px}
+  .dial canvas {width:100%;max-width:104px}
+  .readout {min-height:18px}
+  #cases {gap:5px}
+  .legend {gap:10px}
+  .legend i {width:17px}
+  .explain {gap:9px}
+  #dials {gap:4px}
+}
+@media(max-width:480px) {
+  .scope {gap:10px}
+  .legend,.switch {font-size:12px}
+  .legend {gap:7px}
+  .legend i {width:12px}
+  .legend span {gap:4px}
+  .profile .title-row {gap:5px}
+  #trace {height:clamp(136px,18svh,190px);min-height:128px}
+  #dials input {width:64px}
+  #cases button {font-size:12px;padding:6px;flex:1}
+  .axis {font-size:11px}
+  #share {font-size:12px}
+}
+@media(min-width:801px){
+  .profile {contain:size}
+  #trace {min-height:0;contain:size;flex:1 1 0}
+  #beam {height:clamp(204px,32svh,410px)}
+}
+@media(min-width:801px) and (max-height:800px){
+  .scope {row-gap:12px;padding-block:16px}
+  .detector,.profile {gap:8px}
+  .explain {padding-top:10px}
+  .mast {min-height:62px;padding-block:8px}
+  #beam {height:clamp(191px,29svh,240px)}
+  .controls .stack {gap:8px}
+  main {gap:10px}
+}
+@media(max-width:800px){
+  .controls,.controls .stack {display:contents}
+  #cases {order:-1}
+  #cases button {flex:1}
+  #dials {grid-row:3}
+  .controls .title-row {order:4}
+  .controls .filters {order:5}
+  #warn {order:3}
+  #beam {height:clamp(145px,22svh,245px)}
+}
+@media(max-width:380px){
+  .profile .title-row h2 {font-size:15px}
+  .band .inline {gap:6px;white-space:nowrap}
+  #rows {min-width:40px}
+  #cases {gap:4px}
+  #cases button {padding:5px 4px}
+}

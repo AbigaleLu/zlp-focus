@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>分区读谱 · ZLP Focus</title>
+  <link rel="stylesheet" href="../shared/layout.css?v=1">
+  <link rel="stylesheet" href="./slices.css">
+  <script defer src="../shared/model.js"></script>
+  <script defer src="../shared/ui.js?v=1"></script>
+  <script defer src="./analysis.js"></script>
+  <script defer src="./slices.js"></script>
+</head>
+<body>
+<div class="wrap">
+<header class="mast"></header>
+<main>
+  <section class="paper pad scope" aria-label="二维零损峰及积分谱">
+    <article class="detector">
+      <div class="title-row">
+        <h1>二维 ZLP</h1>
+        <div class="seg" id="positions" role="group" aria-label="选区位置">
+          <button data-pos="top">上部</button><button data-pos="middle">中部</button><button data-pos="bottom">下部</button>
+        </div>
+      </div>
+      <figure>
+        <canvas id="beam" tabindex="0" role="slider" aria-orientation="vertical" aria-label="选区中心，拖动或按上下方向键调整" aria-describedby="hint"></canvas>
+        <figcaption class="axis digits" id="axis"></figcaption>
+      </figure>
+      <div class="row band">
+        <label class="inline" for="rows">选区高度<input id="rows" type="range" min="2" max="60" step="2" value="12"><output id="count"></output></label>
+        <label class="switch"><input type="checkbox" id="ridge" checked>逐行质心</label>
+      </div>
+    </article>
+    <article class="profile">
+      <div class="title-row">
+        <h2>积分谱</h2>
+        <div class="legend">
+          <span><i></i>选区</span><span><i class="dash" style="--swatch:#777570"></i>全高</span>
+          <label class="switch"><input type="checkbox" id="mirror" checked><span><i style="--swatch:#b75d20"></i>对称区</span></label>
+        </div>
+      </div>
+      <dl class="metrics" aria-live="polite">
+        <div><dt>选区 FWHM</dt><dd><b id="local" class="blue"></b><small>eV</small></dd></div>
+        <div><dt>全高 FWHM</dt><dd><b id="full"></b><small>eV</small></dd></div>
+        <div><dt>选区质心</dt><dd><b id="center"></b><small>eV</small></dd></div>
+      </dl>
+      <canvas id="trace" role="img" aria-label="选区与全高归一化积分谱，横轴为能量损失，纵轴为相对强度"></canvas>
+      <div class="row readout small"><span id="share"></span><span>能量损失 / eV</span></div>
+    </article>
+    <div class="explain rule">
+      <div>
+        <div class="row"><h3>全谱方差分解</h3><span class="small digits" id="sigma"></span></div>
+        <div class="bar" aria-hidden="true"><div id="between"></div></div>
+        <div class="row small"><b id="intra"></b><b id="inter" class="blue"></b></div>
+      </div>
+      <div>
+        <p id="hint"></p>
+        <p class="small" id="observation"></p>
+      </div>
+    </div>
+  </section>
+  <section class="controls" aria-label="模拟条件与调焦">
+    <div class="stack">
+      <div class="title-row"><h2>模拟条件</h2><button id="reset">全部归零</button></div>
+      <div id="cases" class="row" role="group" aria-label="调焦案例">
+        <button data-case="1">FY 倾斜</button><button data-case="0">FX 展宽</button>
+        <button data-case="2">SX 弯曲</button><button data-case="3">SY 收腰</button>
+        <button data-case="4">混合</button>
+      </div>
+      <div class="filters">
+        <label>色散<select id="d"></select></label>
+        <label>光阑<select id="D"></select></label>
+      </div>
+    </div>
+    <div id="dials"></div>
+  </section>
+  <div class="warning" id="warn" role="status" hidden></div>
+</main>
+<footer class="foot"><span>教学模拟 · 拖动亮带选区或旋钮，双击旋钮归零。参数不对应实机电流。</span></footer>
+</div>
+<dialog id="help" aria-labelledby="help-title">
+  <div class="title-row"><h2 id="help-title">怎样判断峰宽来自哪里？</h2><button id="close">关闭</button></div>
+  <div class="prose">
+    <h3>先对比 FY 和 FX</h3>
+    <p>选「FY 倾斜」，把蓝色选区从上拖到下。各区的谱都较窄，质心却在移动。勾选「对称区」可直接看镜像高度的橙色谱。换到「FX 展宽」，再看中间的局部谱。两例在均匀圆孔下具有相同的全高积分谱。</p>
+    <h3>分区与坐标</h3>
+    <p>横轴是能量损失，单位 eV。纵向为非色散谱高，正方向向上。拖动、按上下方向键或点位置按钮选区。模拟探测器共 128 行，从上方第 1 行开始，无信号边缘不参与选区。每行的质心用金色线连接。</p>
+    <p>先在线性强度上逐行求和，再按各自峰高归一显示。FWHM 取主峰两侧最近的半高交点，按通道线性插值。黑线是选区半高宽。信号占比按全部通道计算。可导出原始模型强度和对应条件，强度单位为任意单位。</p>
+    <h3>方差分解</h3>
+    <p>把每行的信号量作为权重。全谱方差等于各行内部方差的加权平均，加上各行质心的加权方差。图条按这两部分所占百分比绘制。行内项包含源宽、相机展宽和采样影响。各项对 FWHM 的贡献不能这样相加。</p>
+    <h3>计算范围</h3>
+    <p>沿用原版的 152 × 152 圆孔采样与四个低阶项。能量偏差 ΔE = FX·u + FY·v + SX·(u²−v²) + SY·2uv。5 mm 时归一化半径为 1，半径与所选光阑直径成正比。源 FWHM 0.30 eV，相机 σ 0.70 ch，漂移为零。未计光阑变化引起的信号损失。</p>
+    <p>查看<a href="../../desktop/index.html" target="_blank" rel="noopener">原版说明与参考文献</a>或<a href="https://www.eels.info/Solutions/Spectroscopy/Focus-the-Spectrometer" target="_blank" rel="noopener">Gatan 聚焦指南</a>。切换到「双轴扫描」会带上四个模拟残差、光阑和色散。</p>
+  </div>
+</dialog>
+</body>
+</html>

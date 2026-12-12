@@ -1,4 +1,8 @@
-# ZLP Focus
+# ZLP Focus · 分区读谱
+
+[直接体验分区读谱](https://abigalelu.github.io/zlp-focus/lab/slices/) · [本分支说明](lab/slices/README.md)
+
+下载本分支后，打开 `lab/slices/index.html`。下方为保留的原版入口。
 
 用于理解 GIF 调焦与二维零损峰的交互式教学模拟器。
 
