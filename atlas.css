@@ -328,10 +328,48 @@
     max-height: calc(100% - var(--vgap));
     border-radius: 6px;
   }
-  /* Narrow only ZLP thumbnails. Keep the full tap target, energy span and export. */
+  /* Give captions the space freed up by narrow ZLPs. Each sample keeps a 44px hit area. */
+  #atlas:not(.map-view) {
+    --left: min(46%, 198px, 100% - 3 * 44px - 2 * var(--hgap));
+  }
   #atlas:not(.map-view) .atlas-sample canvas {
-    transform: scaleX(.8);
-    border-radius: 7.5px / 6px;
+    aspect-ratio: 2 / 3;
+    max-width: 60%;
+    border-radius: 5px;
+  }
+  #atlas:not(.map-view) .atlas-title {
+    column-gap: clamp(6px, 5.5%, 10px);
+    padding-left: 2px;
+  }
+  /* Keep the stacked label on very narrow landscape cards. */
+  @container atlas-row (min-width: 125px) {
+    #atlas:not(.map-view) .atlas-title b {
+      grid-row: 1 / 3;
+      display: grid;
+      place-items: center;
+      width: clamp(30px, 24cqi, 39px);
+      aspect-ratio: 1;
+      font-size: clamp(14px, 11cqi, 16px);
+      border-radius: 9px;
+    }
+    #atlas:not(.map-view) .atlas-title h3 {
+      font-size: clamp(13px, 10cqi, 15px);
+      letter-spacing: normal;
+    }
+    #atlas:not(.map-view) .atlas-title .equation {
+      grid-column: 2;
+      padding-left: 0;
+      font-size: clamp(14px, 10.5cqi, 18px);
+    }
+    #atlas:not(.map-view) .atlas-zoom {padding-right: 8px}
+  }
+  @container atlas-row (min-width: 125px) and (min-height: 69px) {
+    #atlas:not(.map-view) .atlas-title b {grid-row-end: 4}
+    #atlas:not(.map-view) .atlas-title .atlas-brief {
+      grid-column: 2;
+      padding-left: 0;
+      font-size: 12px;
+    }
   }
   #atlas .atlas-sample:hover, #atlas .atlas-sample:focus-visible {background: transparent}
   #atlas .atlas-sample:hover canvas {outline: none}
