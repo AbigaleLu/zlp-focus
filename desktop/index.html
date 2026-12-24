@@ -109,6 +109,7 @@ dialog::backdrop{background:#30241650;backdrop-filter:blur(4px)}.dtop{padding:15
 #extent:hover{background:#f3efe9;color:var(--text)}
 @media(max-width:365px){#extent{font-size:10px;padding:0}}
 .versionPick{position:relative;z-index:9}.versionPick summary{display:flex;align-items:center;gap:3px;cursor:pointer;min-height:28px;list-style:none}.versionPick summary::-webkit-details-marker{display:none}.versionPick summary i{font:600 12px system-ui;color:#625b53}.versionPick summary:focus-visible{outline:2px solid #4779b3}.versionMenu{position:absolute;top:100%;left:0;min-width:145px;background:#fffdfa;border:1px solid #dcd7d0;border-radius:12px;padding:6px;box-shadow:0 6px 22px #352d2426}.versionMenu small,.versionMenu a{display:block;font:14px/1.4 system-ui;padding:7px;color:#332f29;text-decoration:none}.versionMenu small{font-size:11px;color:#746d65}.versionMenu a:hover,.versionMenu a:focus-visible{background:#eeeae4;border-radius:7px}</style><link rel="stylesheet" href="../atlas.css?v=4">
+<link rel="stylesheet" href="../photo/reader.css?v=1">
 </head>
 <body>
 <!-- Lucide attribution
@@ -159,7 +160,7 @@ SOFTWARE.
 -->
 <header class="top layout">
 <div class="brand"><canvas id="brandmark" width="80" height="42" aria-hidden="true"></canvas><details class="versionPick"><summary title="切换版本" aria-label="当前为电脑版，切换版本"><h1>ZLP Focus</h1><i aria-hidden="true">⌄</i></summary><div class="versionMenu"><small>当前为电脑版</small><a target="_top" href="../index.html?view=mobile">切换到手机版</a><a target="_top" href="../index.html?view=auto">恢复自动选择</a></div></details><span>HF5000&nbsp; / &nbsp;QUANTUM ER 965</span></div>
-<nav id="tabs" aria-label="工作区"><button data-go="free" aria-current="true">自由调焦</button><button data-go="blind">盲调训练</button><button data-go="atlas">像差图谱</button></nav>
+<nav id="tabs" aria-label="工作区"><button data-go="free" aria-current="true">自由调焦</button><button data-go="blind">盲调训练</button><button data-go="atlas">像差图谱</button><button id="openReader" aria-haspopup="dialog">实拍判图</button></nav>
 <div class="actions"><button id="options" class="icon" title="案例、参照与高级调节" aria-label="调焦工具" aria-controls="toolbox" aria-expanded="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg></button><button id="help" class="icon" aria-label="使用说明" title="使用说明"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button><button id="snap"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></svg> 存图</button></div></header>
 <main class="layout workspace">
 <section id="focus">
@@ -216,6 +217,10 @@ SOFTWARE.
 <p>OC、OS、DC、DS 分别取 (u + iv)³ 和 (u + iv)⁴ 的实部、虚部。三阶与四阶为候选模型，实机的控制方向、步长与耦合关系需要独立标定。</p>
 <p><a href="https://www.eels.info/Solutions/Spectroscopy/Focus-the-Spectrometer" target="_blank" rel="noopener">Gatan 原厂聚焦说明</a> 明列 FX、FY、SX、SY。<a href="https://patents.google.com/patent/US5798524A/en" target="_blank" rel="noopener">专利 US5798524A 图 9、11</a> 与 <a href="https://arxiv.org/pdf/2302.12922#page=23" target="_blank" rel="noopener">Guo 与 Lupini 图 3</a> 用于对照低阶项。<a href="https://www.sciencedirect.com/science/article/pii/S0304399110000124" target="_blank" rel="noopener">Gubbens 等表 1 及图 3</a> 的五阶记号有差别，两种写法在这里分列。<a href="https://www.nature.com/articles/s41598-017-07709-4#Tab1" target="_blank" rel="noopener">Hart 等图 2 与表 1</a> 可看采样影响。仅这些链接需联网。</p></template>
 <script src="../atlas.js?v=2"></script>
+<script src="../photo/profile.js?v=1"></script>
+<script src="../photo/fit.js?v=1"></script>
+<script src="../photo/compare.js?v=1"></script>
+<script src="../photo/reader.js?v=1"></script>
 <script>
 (()=>{
 
@@ -629,7 +634,7 @@ function go(k) {
   } else {
     atlas.open();
   }
-  qa('#tabs button').forEach(button => button.setAttribute('aria-current', String(button.dataset.go === k)));
+  qa('#tabs [data-go]').forEach(button => button.setAttribute('aria-current', String(button.dataset.go === k)));
   window.scrollTo(0, 0);
   draw();
 }
@@ -643,7 +648,7 @@ function probe(hint=false){
  vals.forEach((v,j)=>{if(!v)return;raster($('try'+j),v,z,true);if(j!==1)$('take'+j).onclick=()=>{save();step(i,j-1);$('dlg').close()}})
 }
 function wire(){
- qa('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.go));
+ qa('#tabs [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
  qa('#quick button').forEach((b,i)=>b.onclick=()=>{active=i*2;tune('knobs')});
  qa('#rt button').forEach(b=>b.onclick=()=>tune(b.dataset.tab));
  $('preset').onchange=e=>preset(e.target.value);$('mix').onclick=()=>preset('random');
@@ -666,7 +671,7 @@ function wire(){
   if(k<8){let i=k-k%2;s.c[i]=rnd(cap(a.c[i]+2*dx/cv.clientWidth*a.m,-1,1));s.c[i+1]=rnd(cap(a.c[i+1]+2*dy/cv.clientHeight*a.m,-1,1));active=Math.abs(dx)>Math.abs(dy)?i:i+1}
   else s.c[k]=rnd(cap(a.c[k]+2*dx/cv.clientWidth*a.m,-1,1));caseName='custom';sync()};
  cv.onlostpointercapture=()=>origin=null;
- document.addEventListener('keydown',e=>{if($('dlg').open||$('focus').hidden||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;
+ document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||$('focus').hidden||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();back(e.shiftKey);return}
  if(/^[1234]$/.test(e.key)&&!e.metaKey&&!e.ctrlKey&&!e.altKey){let i=(Number(e.key)-1)*2;if(!blind||i<+$('difficulty').value){active=i;tune('knobs');msg('已选 '+modes[i][0]+' / '+modes[i+1][0],850)}return}
  if(e.key.startsWith('Arrow')){e.preventDefault();let k=active<8?active-active%2+(e.key==='ArrowUp'||e.key==='ArrowDown'?1:0):active;save();step(k,e.key==='ArrowLeft'||e.key==='ArrowDown'?-1:1,e.shiftKey?.01/(+$('step').value):1)}});
@@ -715,5 +720,13 @@ $('snap').onclick = () => {
 };
 install();wire();tune('knobs');refresh();
 if (atlas.requested) go('atlas');
+if (typeof mountPhotoReader === 'function') mountPhotoReader({
+  sim, start, modes,
+  loadExample(i) {
+    go('free');save();s=start();s.c[i]=.8;active=i;caseName='custom';z=1.6;
+    panel(false);tune('knobs');$('dial'+i).focus({preventScroll:true});
+    msg('仅展示 '+modes[i][0]+' 单项模拟形状。符号和数值均非实机建议。',3500);
+  }
+});
 })();
 </script><script>(()=>{const d=document.querySelector('.versionPick');document.addEventListener('pointerdown',e=>{if(!d.contains(e.target))d.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}})})();</script></body></html>

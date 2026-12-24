@@ -4,6 +4,7 @@
 
 - [统一分享入口](https://abigalelu.github.io/zlp-focus/)
 - [直达像差图谱](https://abigalelu.github.io/zlp-focus/?atlas=zlp&c=0.90)
+- [实拍判图与 GMS 对照（试用）](https://abigalelu.github.io/zlp-focus/?photo=1)
 - [电脑版](https://abigalelu.github.io/zlp-focus/desktop/)
 - [手机版](https://abigalelu.github.io/zlp-focus/mobile/)
 
@@ -21,4 +22,14 @@
 
 图例由模拟器实时计算。三阶与四阶采用候选模型，实机的极性和步长需要单独标定。
 
-下载完整仓库后可离线打开 `desktop/index.html` 或 `mobile/app.html`。两版共用根目录的 `atlas.js` 和 `atlas.css`。参考文献及图标许可见模拟器。
+## 实拍判图
+
+从顶栏打开「实拍判图」，选择黑底二维 ZLP 照片，或拖入、粘贴截图。可手动框选亮带，也可以用内置模拟图试用。关闭工具会回到原工作区。
+
+- **常规调焦**　先看单张图的形状提示。进入「GMS 对照」记录实测前后图、实际控件与读数。确认只改了一项且拍摄条件一致后，才能比较哪个方向已经测得更窄。
+- **FX 故意离焦**　如果有意调开 FX 观察残差，标明这个条件。拍摄最佳焦点两侧展开程度相近的两张图，比较上下粗细与中段、两肩的变化。
+- **本机数据**　图像留在当前页内存，不发送到服务器，不连接设备。JSON 导出包含读数和统计量，不含照片。确认内容后再分享自己的记录。
+
+照片上的宽度以显示像素计。高阶候选、控件编号与读数之间没有预设映射。详见[算法、判读边界与测试](./photo/README.md)。
+
+下载完整仓库后可离线打开 `desktop/index.html` 或 `mobile/app.html`。两版共用根目录的 `atlas.js`、`atlas.css` 和 `photo/`。参考文献及图标许可见模拟器。

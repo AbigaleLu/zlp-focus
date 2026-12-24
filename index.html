@@ -19,7 +19,8 @@
   const atlas = params.get('atlas');
   const amplitude = params.get('c');
   const link = new URL(path, location.href);
-  if (atlas === 'zlp' || atlas === 'map') {
+  if (params.get('photo') === '1') link.searchParams.set('photo', '1');
+  else if (atlas === 'zlp' || atlas === 'map') {
     link.searchParams.set('atlas', atlas);
     if (['0.30', '0.60', '0.90'].includes(amplitude)) link.searchParams.set('c', amplitude);
   }
