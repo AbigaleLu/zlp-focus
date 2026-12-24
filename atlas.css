@@ -136,8 +136,7 @@
 @media(min-width: 961px) {
   html.atlas-open .top {position: sticky; top: 0; background: var(--bg); z-index: 5}
 }
-/* On narrow screens the same eight cards form a comparison table.
-   The two axes keep their original aspect ratio at every size. */
+/* On narrow screens the same eight cards form a comparison table. */
 .atlas-columns, .atlas-zoom, .atlas-hint, .atlas-brief {display: none}
 .equation sup, .pair-formula sup {
   vertical-align: .48em;
@@ -328,6 +327,11 @@
     max-width: 100%;
     max-height: calc(100% - var(--vgap));
     border-radius: 6px;
+  }
+  /* Narrow only ZLP thumbnails. Keep the full tap target, energy span and export. */
+  #atlas:not(.map-view) .atlas-sample canvas {
+    transform: scaleX(.8);
+    border-radius: 7.5px / 6px;
   }
   #atlas .atlas-sample:hover, #atlas .atlas-sample:focus-visible {background: transparent}
   #atlas .atlas-sample:hover canvas {outline: none}
