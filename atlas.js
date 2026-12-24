@@ -37,6 +37,11 @@ function createZlpAtlas({root, modes, start, sim, val, palette, loadExample, sho
   let rendered = false;
   const cards = [];
   const number = value => (value < 0 ? '−' : value > 0 ? '+' : '') + Math.abs(value).toFixed(2);
+  // A real superscript keeps the fourth power in the same typeface on iOS.
+  const typeset = formula => formula.replace(/[²³⁴]/g, char =>
+    '<sup>' + ({'²': 2, '³': 3, '⁴': 4})[char] + '</sup>');
+  const spectrumClues = ['反号同形', '倾斜反向', '弧口换向', '反号同形', '反号同形', '拖尾换向', '亮脊翻转', '反号同形'];
+  const mapClues = ['左右分区', '上下分区', '对角线为零', '两轴为零', '六区交替', '六区交替', '八区交替', '八区交替'];
   const query = selector => root.querySelector(selector);
   const isMap = () => view === 'map';
   const makeExample = (index, coefficient) => {
@@ -51,7 +56,7 @@ function createZlpAtlas({root, modes, start, sim, val, palette, loadExample, sho
         <h2>八项像差图谱</h2>
         <div class="atlas-intro">
           <p>点小图，进入自由调焦试调对应项。</p>
-          <button class="atlas-copy" hidden>复制图谱链接</button>
+          <button class="atlas-copy" aria-label="复制图谱链接" hidden>复制<span>图谱</span>链接</button>
         </div>
       </div>
     </div>
@@ -60,11 +65,16 @@ function createZlpAtlas({root, modes, start, sim, val, palette, loadExample, sho
           <button data-atlas-view="zlp" aria-pressed="true">二维 ZLP</button>
           <button data-atlas-view="map" aria-pressed="false">等色图</button>
         </div>
-        <label>残差幅度<select aria-label="图谱残差幅度">
+        <label>残差<span>幅度</span><select aria-label="图谱残差幅度">
           <option value="0.30">±0.30</option>
           <option value="0.60">±0.60</option>
           <option value="0.90" selected>±0.90</option>
         </select></label>
+    </div>
+    <div class="atlas-columns" aria-hidden="true">
+      ${[0, 1].map(() => `<div class="atlas-head">
+        <span>像差 / 基函数</span><div><b></b><span>归零</span><b></b></div>
+      </div>`).join('')}
     </div>
     <div class="atlas-meta">
       <div class="atlas-key">
@@ -73,6 +83,7 @@ function createZlpAtlas({root, modes, start, sim, val, palette, loadExample, sho
           <canvas width="240" height="12" aria-hidden="true"></canvas>
           <span>+0.90</span> eV</span>
       </div>
+      <span class="atlas-hint">点名称看大图，点图试调。<span>三、四阶为候选模型。</span></span>
       <button class="atlas-how" aria-haspopup="dialog">公式与读图说明 ↗</button>
     </div>
     <div class="atlas-grid"></div>
@@ -139,7 +150,7 @@ function createZlpAtlas({root, modes, start, sim, val, palette, loadExample, sho
   function showMethod() {
     showDialog('公式与读图说明', `
       <h3>从入口光阑到二维 ZLP</h3>
-      <p>把均匀照亮的圆形光阑归一化到半径 1。横向入射角记作 <i>u</i>，纵向入射角记作 <i>v</i>。每张卡右侧是这一项的基函数 <i>f</i>。</p>
+      <p>把均匀照亮的圆形光阑归一化到半径 1。横向入射角记作 <i>u</i>，纵向入射角记作 <i>v</i>。每项名称旁的公式是该项的基函数 <i>f</i>。</p>
       <div class="atlas-method">ΔE(u,v) = c · f(u,v)　(eV)</div>
       <p>例如 SX 取 <i>u² − v²</i>。系数为 +0.90 时，光阑左右两端偏移 +0.90 eV，上下两端偏移 −0.90 eV，中心为零。等色图用雾蓝、奶白、杏橙表示负、零、正偏差。</p>
       <p>在同一谱高 <i>v</i> 上，把不同 <i>u</i> 的电子按能量位置叠加，就得到二维 ZLP 的一行。横轴向右能量损失增加，纵轴向上谱高增加。</p>
@@ -166,10 +177,15 @@ function createZlpAtlas({root, modes, start, sim, val, palette, loadExample, sho
         <div class="atlas-title">
           <b>${key}</b><h3>${title}</h3>
           <span class="order">${group.order}${index >= 4 ? ' · 候选' : ''}</span>
-          <span class="equation">${formula}</span>
+          <span class="equation" aria-label="${formula}">${typeset(formula)}</span>
+          <span class="atlas-brief"></span>
+          <button class="atlas-zoom" aria-haspopup="dialog" aria-label="放大查看 ${key} ${title} 的二维 ZLP 和等色图">
+            <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg>
+          </button>
         </div>
         <div class="atlas-strips"></div>
         <p class="atlas-note">${observations[index]}</p>`;
+      card.querySelector('.atlas-zoom').onclick = () => showPair(index);
       const samples = [-1, 0, 1].map(sign => {
         const button = document.createElement('button');
         const name = sign === 0 ? '归零' : sign < 0 ? '负残差' : '正残差';
@@ -181,7 +197,7 @@ function createZlpAtlas({root, modes, start, sim, val, palette, loadExample, sho
         return {button, sign, name, canvas: button.querySelector('canvas')};
       });
       query('.atlas-grid').append(card);
-      cards.push({index, key, samples, note: card.querySelector('.atlas-note')});
+      cards.push({index, key, samples, note: card.querySelector('.atlas-note'), brief: card.querySelector('.atlas-brief')});
     }
   }
 
@@ -259,6 +275,53 @@ function createZlpAtlas({root, modes, start, sim, val, palette, loadExample, sho
 
   // Two evenly spaced ray rows per output row avoid banding in small thumbnails.
   const project = state => sim(state, 300, 180);
+  // A tap on the row label shows both views, without changing the active atlas or focus state.
+  function showPair(index) {
+    const [key, title, formula] = modes[index];
+    const {ink, wash, order} = groups[Math.floor(index / 2)];
+    showDialog(key + '　' + title, `
+      <div class="atlas-pair" style="--tone:${ink};--wash:${wash}">
+        <div class="pair-formula"><b>${order}${index >= 4 ? ' · 候选' : ''}</b>
+          <i>ΔE = c · ${index < 2 ? formula : '(' + typeset(formula) + ')'}</i>
+        </div>
+        <div>
+          <h3>二维 ZLP <small>能量损失 →　谱高 ↑　±${span} eV</small></h3>
+          <div class="pair-pics"></div>
+          <p>${observations[index]}</p>
+        </div>
+        <div>
+          <h3>等色图 <small>ΔE　${number(-amplitude)} <canvas width="240" height="12" aria-hidden="true"></canvas> ${number(amplitude)} eV</small></h3>
+          <div class="pair-pics"></div>
+          <p>${mapNotes[index]}</p>
+        </div>
+        <div class="pair-tip">点任意图片进入自由调焦。正负号表示模型系数，实机方向需另行标定。</div>
+      </div>`);
+    const pair = document.querySelector('.atlas-pair');
+    const rows = pair.querySelectorAll('.pair-pics');
+    pair.querySelector('small canvas').getContext('2d').drawImage(ramp, 0, 0);
+    const ideal = isMap() ? project(makeExample(0, 0)) : null;
+    for (const {sign, name, button, canvas} of cards[index].samples) {
+      const coefficient = sign * amplitude;
+      const state = makeExample(index, coefficient);
+      for (const [row, map] of [[rows[0], false], [rows[1], true]]) {
+        const tile = document.createElement('button');
+        const preview = canvas.cloneNode();
+        const label = document.createElement('span');
+        label.textContent = sign === 0 ? name : number(coefficient);
+        tile.setAttribute('aria-label', button.getAttribute('aria-label'));
+        tile.onclick = () => {
+          document.getElementById('dlg').close();
+          button.click();
+        };
+        if (map === isMap()) preview.getContext('2d').drawImage(canvas, 0, 0);
+        else if (map) paintMap(preview, state.c);
+        else paintSpectrum(preview, sign ? project(state) : ideal, ideal.pk);
+        tile.append(preview, label);
+        row.append(tile);
+      }
+    }
+  }
+
   function render() {
     const map = isMap();
     toggles.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.atlasView === view)));
@@ -268,6 +331,11 @@ function createZlpAtlas({root, modes, start, sim, val, palette, loadExample, sho
     const ends = root.querySelectorAll('.atlas-scale span');
     ends[0].textContent = number(-amplitude);
     ends[1].textContent = number(amplitude);
+    for (const heading of root.querySelectorAll('.atlas-head')) {
+      const [negative, positive] = heading.querySelectorAll('b');
+      negative.textContent = number(-amplitude);
+      positive.textContent = number(amplitude);
+    }
     const zero = makeExample(0, 0);
     const reference = cards[0].samples[1].canvas;
     let peak;
@@ -278,8 +346,9 @@ function createZlpAtlas({root, modes, start, sim, val, palette, loadExample, sho
       paintSpectrum(reference, ideal, peak);
     }
     root.classList.toggle('map-view', map);
-    for (const {index, key, samples, note} of cards) {
+    for (const {index, key, samples, note, brief} of cards) {
       note.textContent = map ? mapNotes[index] : observations[index];
+      brief.textContent = groups[index >> 1].order + ' · ' + (map ? mapClues : spectrumClues)[index];
       for (const {button, sign, name, canvas} of samples) {
         const value = sign * amplitude;
         const example = makeExample(index, value);

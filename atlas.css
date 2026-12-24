@@ -136,59 +136,317 @@
 @media(min-width: 961px) {
   html.atlas-open .top {position: sticky; top: 0; background: var(--bg); z-index: 5}
 }
-@media(max-width: 960px) {
-  #atlas {padding: 0 3px 16px}
-  .atlas-grid {gap: 12px}
-  .atlas-title {gap: 6px}
-  .atlas-title .equation {font-size: 18px}
-  .atlas-title b {font-size: 16px; padding: 2px 7px}
-  .atlas-note {font-size: 13px}
-  .atlas-sample span, .atlas-sample strong {font-size: 12px}
-  .atlas-controls {gap: 8px}
-  .atlas-toggle button {padding-inline: 10px}
-  .atlas-top p {font-size: 13px}
+/* On narrow screens the same eight cards form a comparison table.
+   The two axes keep their original aspect ratio at every size. */
+.atlas-columns, .atlas-zoom, .atlas-hint, .atlas-brief {display: none}
+.equation sup, .pair-formula sup {
+  vertical-align: .48em;
+  font: normal .68em/0 "Times New Roman", serif;
 }
-@media(max-width: 780px) {
-  .atlas-grid {grid-template-columns: minmax(0,1fr)}
-  #atlas {display: block; max-width: 570px}
-  #atlas[hidden] {display: none}
-  .atlas-top {gap: 10px; padding: 8px 1px 4px}
-  .atlas-intro {margin-top: 3px; gap: 0 10px}
-  .atlas-copy {font-size: 12px}
-  #toast {top: max(7px, env(safe-area-inset-top)); bottom: auto; z-index: 12; padding: 8px 12px; font-size: 13px}
-  .atlas-controls {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    width: 100%;
-    justify-content: space-between;
-    padding: 6px 0 9px;
-    background: var(--bg);
+.atlas-copy {gap: 0}
+@media (max-width: 960px) {
+  html.atlas-open body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-bottom: env(safe-area-inset-bottom);
   }
-  .atlas-toggle button {font-size: 13px; min-height: 32px}
-  .atlas-controls select {padding-inline: 7px; min-height: 36px; margin-left: 3px}
-  .atlas-meta {font-size: 12px; gap: 3px; padding: 4px 1px 8px}
-  .atlas-meta button {font-size: 12px}
-  .atlas-card {border-radius: 16px; padding: 11px}
-  .atlas-title {margin-bottom: 9px}
-  .atlas-strips {gap: 5px}
-  .atlas-sample canvas {border-radius: 8px}
-  .atlas-sample span {padding: 6px 0 3px; gap: 4px}
-  .atlas-foot {gap: 6px}
-  .atlas-foot p {max-width: none}
-  .atlas-note {margin-top: 3px}
-  .atlas-scale {gap: 4px}
-  .atlas-scale canvas {width: 65px}
+  .atlas-open .top {
+    height: auto;
+    min-height: 0;
+    padding: max(3px, env(safe-area-inset-top)) max(9px, env(safe-area-inset-right)) 4px max(9px, env(safe-area-inset-left));
+    flex-wrap: wrap;
+    gap: 1px 3px;
+  }
+  .atlas-open .brand {gap: 4px}
+  .atlas-open .brand h1 {font-size: 19px}
+  .atlas-open #brandmark {width: 37px}
+  .atlas-open .actions {gap: 2px}
+  .atlas-open .actions button {min-height: 32px; height: 32px; margin: 0; padding: 0 6px}
+  .atlas-open .actions .icon {min-width: 33px; font-size: 16px}
+  .atlas-open #snap {font-size: 12px; padding: 0 8px; gap: 4px}
+  .atlas-open .top nav {order: 3; flex: 1 0 100%; gap: 3px; margin: 0}
+  .atlas-open .top nav button {min-height: 30px; font-size: 13px; padding: 3px 4px; flex: auto; border-radius: 9px}
+  .atlas-open .workspace {
+    padding: 0 max(9px, env(safe-area-inset-right)) 0 max(9px, env(safe-area-inset-left));
+    display: flex;
+    flex: 1 0 auto;
+  }
+  #toast {top: max(7px, env(safe-area-inset-top)); bottom: auto; z-index: 12; padding: 8px 12px; font-size: 13px}
+  #atlas {
+    --left: clamp(112px, 32vw, 166px);
+    --hgap: clamp(4px, 1.4vw, 9px);
+    --vgap: clamp(6px, 1.25dvh, 12px);
+    --inset: clamp(6px, 2vw, 13px);
+    --pair-gap: 12px;
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-rows: auto auto 1fr auto;
+    flex: 1;
+    align-items: stretch;
+    max-width: 700px;
+    max-height: 1150px;
+    padding: 0 0 5px;
+  }
+  .atlas-top, .atlas-top > div, .atlas-intro {display: contents}
+  .atlas-top h2, .atlas-top p, .atlas-foot, .atlas-card .order,
+  .atlas-note, .atlas-sample span, .atlas-copy span {display: none}
+  .atlas-controls {
+    grid-area: 1 / 1;
+    justify-content: space-between;
+    align-self: center;
+    gap: 6px;
+    padding: 4px 0 6px;
+  }
+  .atlas-toggle {border-radius: 10px; padding: 2px; gap: 1px}
+  .atlas-toggle button {
+    font-size: 13px;
+    min-height: 32px;
+    padding: 3px clamp(7px, 2.6vw, 18px);
+    border-radius: 8px;
+  }
+  .atlas-controls label {white-space: nowrap; font-size: 12px}
+  .atlas-controls select {
+    height: 35px;
+    min-height: 35px;
+    padding: 2px 6px;
+    margin-left: 4px;
+    font-size: 13px;
+    border-radius: 9px;
+  }
+  .atlas-copy {
+    grid-area: 1 / 2;
+    align-self: center;
+    margin: 0 0 2px 12px;
+    padding: 3px;
+    font-size: 12px;
+    color: var(--atlas-axis);
+  }
+  .atlas-columns, .atlas-grid {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: var(--pair-gap);
+  }
+  .atlas-columns {grid-row: 2}
+  .atlas-grid {grid-row: 3; grid-auto-rows: minmax(45px, 1fr); row-gap: 0}
+  .atlas-head, .atlas-card {
+    display: grid;
+    grid-template-columns: var(--left) minmax(0,1fr);
+    padding-inline: var(--inset);
+    border: 1px solid var(--line);
+    background: var(--card);
+    min-width: 0;
+  }
+  .atlas-head {
+    align-items: center;
+    height: 29px;
+    background: #f0ede7;
+    border-radius: 15px 15px 0 0;
+    color: var(--atlas-caption);
+    font-size: 12px;
+    font-weight: 570;
+  }
+  .atlas-head:nth-child(2) {display: none}
+  .atlas-head > span {padding-left: 3px}
+  .atlas-head > div, .atlas-strips {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: var(--hgap);
+    text-align: center;
+  }
+  .atlas-head b {font: 620 13px/1.4 var(--num); color: var(--atlas-ink)}
+  .atlas-card {
+    padding-block: 0;
+    border-top: 0;
+    border-radius: 0;
+    box-shadow: none;
+    position: relative;
+  }
+  .atlas-card:nth-child(odd) {border-bottom-color: #efede8}
+  .atlas-card:last-child {border-radius: 0 0 15px 15px}
+  .atlas-title {
+    display: grid;
+    container: atlas-row / size;
+    grid-template-columns: max-content 1fr;
+    align-content: center;
+    row-gap: 2px;
+    column-gap: 6px;
+    min-width: 0;
+    margin: 0;
+    position: relative;
+    padding-right: 6px;
+  }
+  .atlas-title b {
+    font: 700 15px/1.4 var(--num);
+    padding: 0;
+    width: 34px;
+    border-radius: 6px;
+    text-align: center;
+  }
+  .atlas-title h3 {justify-self: start; font-size: 13px; font-weight: 600; line-height: 1.25; white-space: nowrap}
+  .atlas-title .equation {
+    font-size: 16px;
+    line-height: 1.13;
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin: 0;
+    padding-left: 3px;
+  }
+  #atlas .atlas-zoom {
+    display: flex;
+    background: transparent;
+    position: absolute;
+    inset: 0;
+    padding: 0 6px 0 0;
+    justify-content: flex-end;
+    color: #a29b92;
+    border: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .atlas-zoom svg {transform: translateY(-10px)}
+  @container atlas-row (min-height: 69px) {
+    .atlas-title .atlas-brief {
+      display: block;
+      grid-column: 1 / -1;
+      padding-left: 3px;
+      font-size: 11px;
+      line-height: 1.4;
+      white-space: nowrap;
+      color: var(--atlas-caption);
+    }
+    .atlas-zoom svg {transform: translateY(-18px)}
+  }
+  .atlas-sample {position: relative; border-radius: 8px}
+  .atlas-sample canvas {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100% - var(--vgap));
+    border-radius: 6px;
+  }
+  #atlas .atlas-sample:hover, #atlas .atlas-sample:focus-visible {background: transparent}
+  #atlas .atlas-sample:hover canvas {outline: none}
+  #atlas .atlas-sample:active canvas, #atlas .atlas-sample:focus-visible canvas {outline: 2px solid var(--tone); outline-offset: 1px}
+  #atlas .atlas-zoom:active {background: #7564530d}
+  .atlas-meta {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-areas: "key how" "hint hint";
+    grid-row: 4;
+    grid-column: 1 / -1;
+    gap: 0 3px;
+    padding: 2px 3px 0;
+    border-top: 0;
+    font-size: 12px;
+  }
+  .atlas-key {grid-area: key}
+  .atlas-meta button {grid-area: how; font-size: 12px; min-height: 32px}
+  .atlas-scale {gap: 5px}
+  .atlas-scale canvas {width: clamp(46px,16vw,100px)}
+  .atlas-hint {display: block; grid-area: hint; font-size: 11.5px}
+  .atlas-hint span {white-space: nowrap}
 }
-@media(max-width: 374px) {
-  #atlas {padding-inline: 0}
-  .atlas-card {padding: 9px}
-  .atlas-title .equation {font-size: 16px}
-  .atlas-title h3 {font-size: 14px}
-  .atlas-sample span, .atlas-sample strong {font-size: 11px}
-  .atlas-toggle button {padding-inline: 7px}
-  .atlas-controls label {font-size: 12px}
-  .atlas-intro p {font-size: 12px}
-  .atlas-key {gap: 4px; font-size: 11px}
-  .atlas-scale canvas {width: 46px}
+@media (max-width: 374px) {
+  #atlas {--left: 102px; --inset: 5px}
+  .atlas-toggle button {font-size: 12px; padding-inline: 7px}
+  .atlas-controls label span {display: none}
+  .atlas-controls select {margin-left: 2px}
+  .atlas-copy {margin-left: 7px; padding-inline: 1px}
+  .atlas-title {column-gap: 4px}
+  .atlas-title b {font-size: 14px; width: 30px}
+  .atlas-title h3 {font-size: 12px}
+  .atlas-title .equation {font-size: 14px}
+  .atlas-key {gap: 3px; font-size: 11px}
+  .atlas-meta button {font-size: 11px}
+  .atlas-hint {font-size: 11px}
+}
+@media (min-width: 560px) and (max-width: 960px) and (orientation: landscape) {
+  #atlas {
+    --left: clamp(100px, 14vw, 130px);
+    --hgap: 4px;
+    --vgap: 6px;
+    --inset: 5px;
+    max-width: none;
+  }
+  .atlas-open .top {flex-wrap: nowrap}
+  .atlas-open .top nav {order: initial; flex: 0 1 44%}
+  .atlas-open .top nav button {padding-inline: 3px}
+  .atlas-grid, .atlas-columns {grid-template-columns: repeat(2, minmax(0, 1fr))}
+  .atlas-head:nth-child(2) {display: grid}
+  .atlas-card:nth-last-child(2) {border-radius: 0 0 15px 15px}
+  .atlas-card:nth-child(odd) {border-bottom-color: var(--line)}
+  .atlas-title {column-gap: 4px}
+  .atlas-title b {font-size: 14px; width: 30px}
+  .atlas-title h3 {font-size: 12px}
+  .atlas-title .equation {font-size: 14px}
+  #atlas .atlas-zoom {padding-right: 3px}
+  .atlas-meta {grid-template-columns: auto 1fr auto; grid-template-areas: "key hint how"; gap: 6px}
+  .atlas-hint {text-align: center}
+  .atlas-hint span {display: inline-block}
+}
+@media (max-width: 960px) and (max-height: 590px) {
+  #atlas {--vgap: 6px; padding-bottom: 2px}
+  .atlas-open .top {padding-block: max(1px, env(safe-area-inset-top)) 2px}
+  .atlas-open .top nav button, .atlas-open .actions button, .atlas-open #snap {height: 29px; min-height: 29px}
+  .atlas-controls {padding: 2px 0 4px}
+  .atlas-toggle button {min-height: 29px}
+  .atlas-controls select {height: 32px; min-height: 32px}
+  .atlas-head {height: 24px}
+  .atlas-title {row-gap: 1px}
+  .atlas-meta {padding-top: 0}
+  .atlas-meta button {min-height: 28px}
+}
+@media (min-width: 560px) and (max-width: 665px) and (orientation: landscape) {
+  .atlas-meta, .atlas-meta button, .atlas-hint {font-size: 11px}
+  .atlas-hint {line-height: 1.23}
+  .atlas-scale canvas {width: 45px}
+}
+@media (max-width: 559px) and (max-height: 532px) {
+  #atlas {padding-bottom: 0}
+  .atlas-open .top nav button, .atlas-open .actions button, .atlas-open #snap {height: 27px; min-height: 27px}
+  .atlas-controls {padding-block: 1px 3px}
+  .atlas-head {height: 22px}
+  .atlas-meta button {min-height: 26px; padding-block: 0}
+  .atlas-hint {display: none}
+}
+.atlas-pair {font-size: 14px; line-height: 1.55}
+.pair-formula, .dbody .atlas-pair h3 {display: flex; justify-content: space-between; align-items: center}
+.pair-formula {gap: 6px; flex-wrap: wrap}
+.pair-formula b {padding: 3px 8px; border-radius: 7px; background: var(--wash); color: var(--tone); font-size: 13px; white-space: nowrap}
+.pair-formula i {font: italic clamp(15px, 4.7vw, 22px)/1.3 "Times New Roman", serif; color: var(--tone); white-space: nowrap}
+.dbody .atlas-pair h3 {color: #292725; margin: 12px 0 6px; font-size: 15px}
+.atlas-pair small {color: #615d57; font-size: 11.5px; font-weight: 450}
+.atlas-pair small canvas {width: 50px; height: 7px; vertical-align: middle}
+.pair-pics {display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 5px}
+.pair-pics button {border: 0; background: transparent; padding: 0; display: block; min-width: 0; font-size: 12px; font-weight: 580; color: var(--tone)}
+.pair-pics button canvas {display: block; width: 100%; height: auto; border-radius: 8px; margin-bottom: 3px}
+.dbody .atlas-pair p {margin: 3px 0 8px; font-size: 13px}
+.pair-tip {padding-top: 8px; font-size: 12px; color: #615d57; border-top: 1px solid var(--line)}
+@media (max-width: 480px) {
+  dialog:has(.atlas-pair) .dbody {padding: 12px 14px}
+  dialog:has(.atlas-pair) .dtop {padding: 10px 14px}
+  dialog:has(.atlas-pair) .dtop h2 {font-size: 17px}
+}
+@media (max-width: 374px) {
+  .pair-formula b {font-size: 12px; padding: 3px 5px}
+  .atlas-pair small {font-size: 11px}
+  .dbody .atlas-pair h3 {margin: 7px 0 4px}
+  .dbody .atlas-pair p {margin: 2px 0 5px; line-height: 1.45}
+  .pair-tip {font-size: 11.5px; padding-top: 5px}
+}
+@media (min-width: 560px) and (orientation: landscape) {
+  dialog:has(.atlas-pair) .dbody {padding: 9px 12px}
+  dialog:has(.atlas-pair) .dtop {padding: 6px 12px}
+  .atlas-pair {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px}
+  .pair-formula, .pair-tip {grid-column: 1 / -1}
+  .pair-formula i {font-size: 18px}
+  .atlas-pair small {font-size: 11px}
+  .dbody .atlas-pair h3 {margin-top: 6px}
+  .dbody .atlas-pair p {margin-bottom: 4px}
+  .pair-tip {padding-top: 4px}
 }
