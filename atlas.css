@@ -1,0 +1,194 @@
+/* The reference page inherits typography and surfaces from the simulator. */
+#atlas {
+  --atlas-ink: #292725;
+  --atlas-caption: #615d57;
+  --atlas-axis: #506782;
+  --atlas-plate: #080b0e;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 8px clamp(5px, 1.6vw, 26px) 28px;
+  color: var(--atlas-ink);
+}
+.atlas-grid, .atlas-meta, .atlas-foot {grid-column: 1 / -1}
+.atlas-top, .atlas-controls, .atlas-toggle, .atlas-meta, .atlas-title, .atlas-sample span,
+.atlas-key, .atlas-scale, .atlas-foot {
+  display: flex;
+  align-items: center;
+}
+.atlas-top, .atlas-meta, .atlas-foot {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+.atlas-top {padding: 12px 0 14px}
+.atlas-top h2 {
+  font: 700 clamp(24px, 2.3vw, 34px)/1.3 "Noto Serif CJK SC", "Songti SC", serif;
+  letter-spacing: .015em;
+}
+.atlas-top p, .atlas-meta, .atlas-foot {
+  color: var(--atlas-caption);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.atlas-intro {display: flex; align-items: baseline; gap: 0 12px; flex-wrap: wrap; margin-top: 5px}
+.atlas-top p {margin: 0}
+.atlas-copy {
+  padding: 3px 0;
+  background: transparent;
+  border: none;
+  font-size: 13px;
+  color: var(--atlas-axis);
+}
+.atlas-copy:hover {text-decoration: underline; background: transparent}
+.atlas-url {width: 100%; font-size: 16px; padding: 10px}
+.atlas-controls {gap: 14px}
+.map-view .atlas-sample canvas {background: #f6f4ef}
+.atlas-toggle {padding: 3px; border-radius: 12px; background: #ece8e2; gap: 2px}
+.atlas-toggle button {
+  border: 0;
+  background: transparent;
+  padding: 6px 15px;
+  font-size: 14px;
+  color: var(--atlas-caption);
+  border-radius: 9px;
+}
+.atlas-toggle button[aria-pressed=true] {
+  background: #fffefb;
+  color: var(--atlas-ink);
+  font-weight: 630;
+  box-shadow: 0 1px 4px #3b2a1718;
+}
+.atlas-controls label {font-size: 13px; color: var(--atlas-caption)}
+.atlas-controls select {margin-left: 6px; background: var(--card); padding: 6px 10px; color: var(--atlas-ink); font-weight: 600; min-height: 38px}
+.atlas-meta {
+  padding: 10px 0 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.atlas-key, .atlas-scale {gap: 8px; flex-wrap: wrap}
+.atlas-scale canvas {width: 102px; height: 8px; border-radius: 8px}
+.atlas-meta button, .atlas-foot button {
+  color: var(--atlas-axis);
+  font-size: 13px;
+  background: transparent;
+  min-height: 30px;
+  padding: 3px 0;
+  border: 0;
+}
+.atlas-meta button:hover, .atlas-foot button:hover {text-decoration: underline; background: transparent}
+.atlas-grid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px}
+.atlas-card {
+  min-width: 0;
+  padding: clamp(12px, 1.2vw, 18px);
+  border-radius: 21px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 5px #372b1604;
+}
+.atlas-title {gap: 10px; margin-bottom: 13px}
+.atlas-title h3 {font-size: clamp(15px, 1.3vw, 19px); letter-spacing: -.015em; font-weight: 620}
+.atlas-title b {border-radius: 9px; background: var(--wash); color: var(--tone); font: 700 19px/1.5 var(--num); padding: 2px 10px}
+.atlas-title .order {font-size: 12px; color: var(--tone)}
+.atlas-title .equation {
+  margin-left: auto;
+  font: italic 21px/1.2 "STIX Two Text", "Times New Roman", serif;
+  color: var(--tone);
+  white-space: nowrap;
+}
+.atlas-strips {display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px}
+.atlas-sample {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  min-width: 0;
+  transition: background-color .15s ease;
+  touch-action: manipulation;
+}
+.atlas-sample canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  background: var(--atlas-plate);
+}
+#atlas .atlas-sample:hover, #atlas .atlas-sample:focus-visible {background: var(--wash)}
+#atlas .atlas-sample:hover canvas {outline: 2px solid var(--tone); outline-offset: -2px}
+.atlas-sample span {
+  justify-content: center;
+  gap: 6px;
+  color: var(--atlas-caption);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 0 5px;
+}
+.atlas-sample strong {font: 630 14px/1.3 var(--num); color: var(--atlas-ink)}
+.atlas-sample:nth-child(2) span, .atlas-sample:nth-child(2) strong {color: var(--tone)}
+.atlas-note {margin: 5px 0 0; font-size: 14px; line-height: 1.6; color: var(--atlas-caption)}
+.atlas-foot {padding: 16px 2px; font-size: 13px}
+.atlas-foot p {max-width: 85%}
+.atlas-method {font: italic 21px/1.55 "Times New Roman",serif; padding: 10px 14px; background: #f3f5f7; border-radius: 9px}
+@media(min-width: 961px) {
+  html.atlas-open .top {position: sticky; top: 0; background: var(--bg); z-index: 5}
+}
+@media(max-width: 960px) {
+  #atlas {padding: 0 3px 16px}
+  .atlas-grid {gap: 12px}
+  .atlas-title {gap: 6px}
+  .atlas-title .equation {font-size: 18px}
+  .atlas-title b {font-size: 16px; padding: 2px 7px}
+  .atlas-note {font-size: 13px}
+  .atlas-sample span, .atlas-sample strong {font-size: 12px}
+  .atlas-controls {gap: 8px}
+  .atlas-toggle button {padding-inline: 10px}
+  .atlas-top p {font-size: 13px}
+}
+@media(max-width: 780px) {
+  .atlas-grid {grid-template-columns: minmax(0,1fr)}
+  #atlas {display: block; max-width: 570px}
+  #atlas[hidden] {display: none}
+  .atlas-top {gap: 10px; padding: 8px 1px 4px}
+  .atlas-intro {margin-top: 3px; gap: 0 10px}
+  .atlas-copy {font-size: 12px}
+  #toast {top: max(7px, env(safe-area-inset-top)); bottom: auto; z-index: 12; padding: 8px 12px; font-size: 13px}
+  .atlas-controls {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    width: 100%;
+    justify-content: space-between;
+    padding: 6px 0 9px;
+    background: var(--bg);
+  }
+  .atlas-toggle button {font-size: 13px; min-height: 32px}
+  .atlas-controls select {padding-inline: 7px; min-height: 36px; margin-left: 3px}
+  .atlas-meta {font-size: 12px; gap: 3px; padding: 4px 1px 8px}
+  .atlas-meta button {font-size: 12px}
+  .atlas-card {border-radius: 16px; padding: 11px}
+  .atlas-title {margin-bottom: 9px}
+  .atlas-strips {gap: 5px}
+  .atlas-sample canvas {border-radius: 8px}
+  .atlas-sample span {padding: 6px 0 3px; gap: 4px}
+  .atlas-foot {gap: 6px}
+  .atlas-foot p {max-width: none}
+  .atlas-note {margin-top: 3px}
+  .atlas-scale {gap: 4px}
+  .atlas-scale canvas {width: 65px}
+}
+@media(max-width: 374px) {
+  #atlas {padding-inline: 0}
+  .atlas-card {padding: 9px}
+  .atlas-title .equation {font-size: 16px}
+  .atlas-title h3 {font-size: 14px}
+  .atlas-sample span, .atlas-sample strong {font-size: 11px}
+  .atlas-toggle button {padding-inline: 7px}
+  .atlas-controls label {font-size: 12px}
+  .atlas-intro p {font-size: 12px}
+  .atlas-key {gap: 4px; font-size: 11px}
+  .atlas-scale canvas {width: 46px}
+}

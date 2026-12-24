@@ -331,7 +331,8 @@ dialog::backdrop{background:#30241650;backdrop-filter:blur(4px)}.dtop{padding:15
  .pocket .command .buttons button{min-height:32px}
  .pocket .command{padding-bottom:2px;gap:3px}
 }
-.versionPick{position:relative;z-index:9}.versionPick summary{display:flex;align-items:center;gap:3px;cursor:pointer;min-height:28px;list-style:none}.versionPick summary::-webkit-details-marker{display:none}.versionPick summary i{font:600 12px system-ui;color:#625b53}.versionPick summary:focus-visible{outline:2px solid #4779b3}.versionMenu{position:absolute;top:100%;left:0;min-width:145px;background:#fffdfa;border:1px solid #dcd7d0;border-radius:12px;padding:6px;box-shadow:0 6px 22px #352d2426}.versionMenu small,.versionMenu a{display:block;font:14px/1.4 system-ui;padding:7px;color:#332f29;text-decoration:none}.versionMenu small{font-size:11px;color:#746d65}.versionMenu a:hover,.versionMenu a:focus-visible{background:#eeeae4;border-radius:7px}</style></head>
+.versionPick{position:relative;z-index:9}.versionPick summary{display:flex;align-items:center;gap:3px;cursor:pointer;min-height:28px;list-style:none}.versionPick summary::-webkit-details-marker{display:none}.versionPick summary i{font:600 12px system-ui;color:#625b53}.versionPick summary:focus-visible{outline:2px solid #4779b3}.versionMenu{position:absolute;top:100%;left:0;min-width:145px;background:#fffdfa;border:1px solid #dcd7d0;border-radius:12px;padding:6px;box-shadow:0 6px 22px #352d2426}.versionMenu small,.versionMenu a{display:block;font:14px/1.4 system-ui;padding:7px;color:#332f29;text-decoration:none}.versionMenu small{font-size:11px;color:#746d65}.versionMenu a:hover,.versionMenu a:focus-visible{background:#eeeae4;border-radius:7px}</style><link rel="stylesheet" href="../atlas.css">
+</head>
 <body>
 <!-- Lucide attribution
 ISC License
@@ -381,17 +382,17 @@ SOFTWARE.
 -->
 <header class="top layout">
 <div class="brand"><canvas id="brandmark" width="80" height="42" aria-hidden="true"></canvas><details class="versionPick"><summary title="切换版本" aria-label="当前为手机版，切换版本"><h1>ZLP Focus</h1><i aria-hidden="true">⌄</i></summary><div class="versionMenu"><small>当前为手机版</small><a target="_top" href="../index.html?view=desktop">切换到电脑版</a><a target="_top" href="../index.html?view=auto">恢复自动选择</a></div></details><span>HF5000&nbsp; / &nbsp;QUANTUM ER 965</span></div>
-<nav id="tabs" aria-label="工作区"><button data-go="free" aria-current="true">自由调焦</button><button data-go="blind">盲调训练</button><button data-go="fe">Fe 能轴</button><button data-go="gms">GMS 记录</button></nav>
+<nav id="tabs" aria-label="工作区"><button data-go="free" aria-current="true">自由调焦</button><button data-go="blind">盲调训练</button><button data-go="atlas">像差图谱</button></nav>
 <div class="actions"><button id="density" aria-label="切换到大图布局" title="切换图谱大小"><span class="toWide"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg> 大图</span><span class="toFit"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/></svg> 一屏</span></button><button id="options" class="icon" title="案例、参照与高级调节" aria-label="调焦工具" aria-controls="toolbox" aria-expanded="false"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg></button><button id="help" class="icon" aria-label="使用说明" title="使用说明"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button><button id="snap"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></svg> 存图</button></div></header>
 <main class="layout workspace">
 <section id="focus">
 <div id="mini"><canvas id="minibeam" aria-hidden="true"></canvas><canvas id="miniplot" aria-hidden="true"></canvas><div><small>FWHM / eV</small><b id="miniread"></b><button id="rise">回到主图</button></div></div>
 <div id="train" hidden class="playline"><div style="flex:1;min-width:190px"><b id="score">盲调训练</b>　<span id="objective"></span><div class="meter"><div id="progress"></div></div></div><div class="zgroup"><select id="difficulty" aria-label="训练难度"><option value="2">入门 · FX / FY</option><option value="4" selected>进阶 · 前四项</option><option value="8">挑战 · 全八项</option></select><button id="tip">给我提示</button><button id="reveal">揭晓答案</button><button id="new" class="solid">下一题</button></div></div>
 <div id="toolbox" hidden>
-<div class="tools"><div class="zgroup" id="cases"><select id="preset" aria-label="载入调焦案例"></select><button id="mix">随机失调</button><button id="gallery">单项图例</button></div>
+<div class="tools"><div class="zgroup" id="cases"><select id="preset" aria-label="载入调焦案例"></select><button id="mix">随机失调</button><button id="gallery">像差图谱</button></div>
 <div class="zgroup"><button id="pin">存为参照</button><button id="swap" disabled>交换 A/B</button><button id="unpin" hidden aria-label="清除参照"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button><button id="redo" aria-label="重做" title="重做 ⌘ ⇧ Z"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13"/></svg> 重做</button></div>
 <div class="righttab" id="rt"><button data-tab="knobs" class="selected">调焦旋钮</button><button data-tab="coeff">TRANSPORT</button><button data-tab="camera">采集与显示</button></div></div>
-<div class="tools second"><div class="zgroup"><button id="center">对中 ZLP</button><button id="photo" title="载入照片中的 0.250 eV/ch 与 5 mm 光阑">照片条件</button><button id="mask" aria-pressed="false">等高线</button><button id="log" aria-pressed="false">对数谱</button></div><div class="zgroup"><span class="faint">视野</span><button id="minus" aria-label="缩小横轴"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="8" x2="14" y1="11" y2="11"/></svg></button><span id="nCh"></span><button id="plus" aria-label="放大横轴"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg></button></div><button id="fold">收起工具 <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button></div>
+<div class="tools second"><div class="zgroup"><button id="center">对中 ZLP</button><button id="samplingExample" title="载入 0.250 eV/ch 与 5 mm 光阑">0.25 eV/ch 示例</button><button id="mask" aria-pressed="false">等高线</button><button id="log" aria-pressed="false">对数谱</button></div><div class="zgroup"><span class="faint">视野</span><button id="minus" aria-label="缩小横轴"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="8" x2="14" y1="11" y2="11"/></svg></button><span id="nCh"></span><button id="plus" aria-label="放大横轴"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg></button></div><button id="fold">收起工具 <svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button></div>
 </div>
 <div class="scope">
 <section class="detector"><h2>二维 ZLP<button id="extent" title="调整能量视野" aria-controls="toolbox"></button></h2><canvas id="beam" tabindex="0" role="img" aria-label="二维零损峰。左右拖动调节当前组横向项，上下拖动调节纵向项，方向键可微调。"></canvas>
@@ -419,245 +420,29 @@ SOFTWARE.
 </div>
 <div class="below"><div class="assist"><div class="zrow"><b id="modeTitle"></b><code id="formula"></code></div><p id="desc"></p><div class="zgroup"><button id="only">仅看此项</button><button id="flip">反号</button><button id="singleZero">此项归零</button><button id="moreTools"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg> 案例与高级调节</button></div></div>
 <div class="measure"><div class="zgroup"><span id="channels"></span><span id="offset"></span><span id="base"></span></div><div class="status" id="status"></div><span class="faint" id="units"></span><span class="faint" id="ab" hidden>　橙色虚线为参照</span></div></div>
-<div class="foot"><span>离线教学模型　·　高阶名称与极性待实机验证　·　数值不能直接写入 GMS</span><button id="principle">查看计算方法与来源</button></div>
+<div class="foot"><span>离线教学模型　·　高阶名称与极性待实机验证　·　数值仅供练习</span><button id="principle">查看计算方法与来源</button></div>
 </section>
 
-<section id="fe" hidden>
-<style>
-#fe{color:var(--text);font-size:clamp(14px,1vw,16px);line-height:1.55;font-variant-numeric:tabular-nums;--bluewash:#eaf1fa;--bluetext:#315d9b;--sub:#645f59}
-#fe[hidden]{display:none!important}
-#fe *{box-sizing:border-box}
-#fe .fe-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(338px,1fr);gap:clamp(12px,1.3vw,24px);align-items:stretch}
-#fe .fe-box{background:var(--card);border:1px solid var(--line);border-radius:clamp(20px,1.95vw,32px);padding:clamp(18px,1.75vw,30px);min-width:0;box-shadow:0 3px 14px #4e3b2104}
-#fe .fe-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-#fe .fe-title{font-size:clamp(17px,1.35vw,22px);letter-spacing:-.02em;font-weight:650;color:var(--text)}
-#fe .fe-note,#fe .fe-legend{font-size:13px;color:var(--sub);line-height:1.6}
-#fe .fe-legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-#fe .fe-legend span:before{display:inline-block;content:"";width:16px;border-top:2px solid currentColor;vertical-align:middle;margin-right:6px}
-#fe .fe-legend .fe-mint:before{border-top-style:dashed}
-#fe .fe-gold{color:var(--gold)}
-#fe .fe-mint{color:var(--mint)}
-#fe .fe-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:clamp(15px,1.55vw,24px) 0}
-#fe .fe-kpi>div+div{border-left:1px solid var(--line);padding-left:clamp(12px,1.5vw,25px)}
-#fe .fe-kpi b{font-size:clamp(24px,2.4vw,40px);font-weight:650;line-height:1.2;letter-spacing:-.035em;display:block;margin-top:3px;white-space:nowrap}
-#fe svg{width:100%;display:block;overflow:visible}
-#fe .fe-plot{background:#fcfbf8;border-radius:16px;overflow:hidden;margin:12px 0 18px}
-#fe .fe-knob{display:block;margin:15px 0 11px;cursor:pointer}
-#fe .fe-knob output{font-size:1em;font-weight:600;color:var(--bluetext)}
-#fe input[type=range]{width:100%;margin:7px 0 0;display:block;appearance:auto;padding:0;accent-color:#577eb5;cursor:ew-resize;height:22px;touch-action:pan-y;color-scheme:light}
-#fe .fe-btns{display:flex;gap:6px;flex-wrap:wrap}
-#fe .fe-btns button{flex:1}
-#fe button,#fe select{color:var(--text);font:inherit;font-size:13px;line-height:1.3;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:11px;cursor:pointer;min-height:34px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s}
-#fe select{margin-left:4px;padding-right:6px}
-#fe button:hover,#fe select:hover{border-color:#cfc9c1;background:var(--pane)}
-#fe button:focus-visible,#fe select:focus-visible,#fe summary:focus-visible,#fe input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
-#fe button[aria-pressed=true]{border-color:#cbdbef;color:var(--bluetext);background:var(--bluewash);font-weight:600}
-#fe button[data-fe-preset=demo]{background:transparent;border-color:transparent;color:var(--bluetext);padding-right:4px}
-#fe button[data-fe-preset=demo]:hover{text-decoration:underline;text-underline-offset:3px}
-#fe .fe-split{border-top:1px solid var(--line);margin:18px 0 14px}
-#fe .fe-explain{margin-top:15px;padding:13px 15px;border-radius:14px;background:#eef3f8;color:#354b65;font-size:14px;line-height:1.72}
-#fe .fe-formula{margin:5px 0 8px;color:var(--text);font:13px/1.65 var(--num,ui-monospace,monospace);overflow-wrap:anywhere}
-#fe details{margin-top:12px}
-#fe summary{color:var(--bluetext);cursor:pointer;font-size:13px;font-weight:550}
-#fe .fe-cond{margin:9px 0 0}
-#fe .fe-caption{font-size:13px;color:var(--sub);line-height:1.65;margin:12px 0 0;text-align:left}
-@media(min-width:891px) and (max-width:1180px){#fe .fe-box{padding:18px}#fe .fe-btns button{padding-inline:7px}#fe .fe-kpi b{font-size:25px}}
-@media(max-width:890px){#fe .fe-grid{grid-template-columns:1fr}#fe .fe-box{padding:17px}#fe .fe-kpi b{font-size:26px}#fe button,#fe select{min-height:38px}}
-@media(max-width:520px){#fe .fe-kpi{gap:4px;margin:14px 0}#fe .fe-kpi>div+div{padding-left:7px}#fe .fe-kpi b{font-size:clamp(17px,5.25vw,24px)}#fe .fe-kpi .fe-note{font-size:11px}#fe .fe-box{padding:14px;border-radius:18px}#fe .fe-title{font-size:16px}#fe .fe-legend{gap:12px;font-size:12px}#fe .fe-grid{gap:12px}#fe .fe-plot{margin:8px 0 13px}#fe .fe-btns button{padding-inline:7px}#fe .fe-explain,#fe .fe-caption{font-size:13px}#fe .fe-explain{padding:10px 12px}}
-@media(max-width:369px){#fe .fe-btns{display:grid;grid-template-columns:1fr 1fr}#fe .fe-kpi .fe-note{font-size:10px}}
-</style>
-<div class="fe-grid">
-<div class="fe-box">
-<div class="fe-row"><div class="fe-title">同一个 Fe L₃ 峰，换窗后读数变了吗？</div><div class="fe-legend"><span class="fe-gold">原读数</span><span class="fe-mint">理想校正</span></div></div>
-<div class="fe-kpi">
-<div><div class="fe-note">原峰位 · eV</div><b class="fe-gold" id="fe-read"></b></div>
-<div><div class="fe-note">校正后 · eV</div><b class="fe-mint" id="fe-correct">710.00</b></div>
-<div><div class="fe-note">较 650 窗 · eV</div><b id="fe-delta"></b></div>
-</div>
-<div class="fe-plot"><svg id="fe-peak" role="img" aria-label="同一个理想峰在校正前后的读数对比"></svg></div>
-<div class="fe-row"><strong>峰在探测器上的位置</strong><span class="fe-note" id="fe-channel"></span></div>
-<svg id="fe-ccd" role="img" aria-label="当前窗口与650电子伏窗口的峰心通道"></svg>
-<div class="fe-explain" id="fe-insight" aria-live="polite"></div>
-<div class="fe-caption">示例峰心固定为 710.00 eV，仅演示同一特征的相对移动。曲线为连续高斯示意，峰高已归一。这里不模拟价态变化或 ZLP 调焦。</div>
-</div>
-<div class="fe-box">
-<div class="fe-row"><div class="fe-title">移动谱窗</div><label class="fe-note">色散 <select id="fe-d" aria-label="色散，电子伏每通道"><option value=".1">0.100 eV/ch</option><option value=".25">0.250 eV/ch</option><option value=".5" selected>0.500 eV/ch</option></select></label></div>
-<label class="fe-knob"><span class="fe-row"><span>第一通道能量 S</span><output id="fe-os"></output></span><input id="fe-s" type="range" min="520" max="670" step="1" value="532"></label>
-<div class="fe-btns"><button type="button" data-window="532">从 O 附近 · 532</button><button type="button" data-window="650">从 Fe 前 · 650</button></div>
-<div id="fe-fov" class="fe-note fe-cond"></div>
-<div class="fe-split"></div>
-<div class="fe-row"><div class="fe-title">能量轴误差</div><button type="button" data-fe-preset="demo">恢复示例</button></div>
-<div class="fe-btns" style="margin-top:10px"><button type="button" data-fe-preset="bias">仅偏置</button><button type="button" data-fe-preset="gain">仅比例</button><button type="button" data-fe-preset="curve">仅弯曲</button><button type="button" data-fe-preset="zero">无误差</button></div>
-<label class="fe-knob"><span class="fe-row"><span>固定偏置 b</span><output id="fe-ob"></output></span><input id="fe-b" type="range" min="-1" max="1" step=".01" value=".1"></label>
-<label class="fe-knob"><span class="fe-row"><span>色散比例偏差 g</span><output id="fe-og"></output></span><input id="fe-g" type="range" min="-1" max="1" step=".01" value=".5"></label>
-<label class="fe-knob"><span class="fe-row"><span>弯曲项 c · 第 1000 通道</span><output id="fe-oc"></output></span><input id="fe-c" type="range" min="-1.2" max="1.2" step=".01" value=".6"></label>
-<div class="fe-split"></div>
-<div class="fe-note">当前误差分解 · eV</div><div id="fe-sum" class="fe-formula"></div>
-<details><summary>看公式与校正假设</summary><div class="fe-note fe-cond">设 n 是从 0 起算的峰心通道，d 是理想色散，g 用小数代入。先算 n = (710 − S) / d。<div class="fe-formula">ΔE = b + g·n·d + c·(n/1000)²<br>原读数 = S + n·d + ΔE</div>校正曲线假定已知误差并逐通道扣除，演示理想结果。各档沿用相同的示例系数。现实中，切窗偏置、时间漂移和样品变化也会引起位移，需独立参考才能标定。此处的系数与 TRANSPORT 像差项不同。</div></details>
-</div>
-</div>
-<script>
-(()=>{
-const root=document.getElementById('fe'),el=k=>root.querySelector('#fe-'+k),val=k=>+el(k).value;
-const signed=(v,n=2)=>(Math.abs(v)<.5*Math.pow(10,-n)?'':v>0?'+':'−')+Math.abs(v).toFixed(n);
-const gold='var(--gold)',mint='var(--mint)',muted='#645f59',line='var(--line)';
-function tx(x,y,v,c=muted,a='middle',size=11){return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+a+'" font-family="system-ui,sans-serif">'+v+'</text>'}
-function ln(x,y,X,Y,c=line,dash='',wide=1){return '<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+wide+'" stroke-dasharray="'+dash+'"/>'}
-function svg(s,w,h,str){s.setAttribute('viewBox','0 0 '+w+' '+h);s.style.height=h+'px';s.innerHTML=str}
-function paint(){
- if(root.hidden||!root.clientWidth)return;
- const s=val('s'),d=val('d'),g=val('g')/100,c=val('c'),b=val('b'),n=(710-s)/d,a=60/d,err=t=>b+g*t*d+c*(t/1000)**2,delta=err(n)-err(a),v=err(n);
- const put=(key,x)=>el(key).textContent=x;
- put('os',s+' eV');put('ob',signed(b)+' eV');put('og',signed(g*100)+' %');put('oc',signed(c)+' eV');put('read',(710+v).toFixed(2));put('delta',signed(delta));put('channel','n = '+n.toFixed(0)+' ch');put('fov','2048 ch · '+s+' 至 '+(s+2047*d).toFixed(2)+' eV');
- const term=t=>(t<-.0005?' − ':' + ')+Math.abs(t).toFixed(3);put('sum',signed(b,3)+term(g*n*d)+term(c*(n/1000)**2)+' = '+signed(v,3));
- root.querySelectorAll('[data-window]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.window===s)));
- const message=(!g&&!c)?(b?'固定偏置只会让所有峰一起平移。切换两种起点，峰心通道改变，显示能量仍相同。':'零误差。换窗后，峰心所在通道会移动，能量仍为 710.00 eV。'):s===650?'这是参照窗口。点「从 O 附近」或拖动谱窗，观察同一 Fe 峰的读数变化。':('同一峰相对 650 eV 起点移动了 '+signed(n-a,0)+' ch。比例误差贡献 '+signed(g*(n-a)*d,3)+' eV，弯曲贡献 '+signed(c*(n*n-a*a)/1e6,3)+' eV。固定偏置在两次相减时抵消。');
- put('insight',message);
- const w=Math.max(200,el('peak').clientWidth),h=w<490?190:232,L=20,R=w-20,B=h-38,T=35,span=Math.max(4,Math.ceil(Math.abs(v)+2.4)),xx=z=>L+(z+span)*(R-L)/(2*span);
- let t=tx(13,18,'相对强度',muted,'start')+tx(w-12,18,'能量损失 / eV',muted,'end');
- for(let i=0;i<5;i++){let x=L+(R-L)*i/4;t+=ln(x,T,x,B)+tx(x,B+21,(710+span*(i-2)/2).toFixed(span%2&&i%2?1:0))}
- for(let i=0;i<3;i++)t+=ln(L,T+(B-T)*i/2,R,T+(B-T)*i/2);
- for(let before of [true,false]){
-  let path='',color=before?gold:mint;
-  for(let i=0;i<=400;i++){let z=span*(i/200-1),k=n+z/d,x=xx(z+(before?err(k):0)),y=B-(B-T)*Math.exp(-.5*(z/.63)**2);if(x<L||x>R)continue;path+=(path?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)}
-  t+=ln(xx(before?v:0),T,xx(before?v:0),B,color,'3 4')+'<path d="'+path+'" stroke="'+color+'" fill="none" stroke-width="2.25" '+(before?'':'stroke-dasharray="6 3"')+'/>';
- }
- svg(el('peak'),w,h,t);
- let cw=Math.max(200,el('ccd').clientWidth),X=z=>48+(cw-65)*z/2047,cc='';
- for(let i=0;i<2;i++){let y=21+i*26,pos=i?a:n,k=i?muted:gold;cc+=tx(0,y+4,i?'650 窗':'当前',k,'start')+ln(X(0),y,X(2047),y,line,'',7)+ln(X(pos),y-7,X(pos),y+7,k,'',3)+tx(X(pos)+(pos>1500?-8:8),y+4,Math.round(pos),k,pos>1500?'end':'start')}
- for(let f of [0,1024,2047])cc+=tx(X(f),72,String(f),muted);
- svg(el('ccd'),cw,79,cc);
-}
-window.paintFe=paint;root.addEventListener('input',paint);root.addEventListener('change',paint);
-root.querySelectorAll('[data-window]').forEach(b=>b.onclick=()=>{el('s').value=b.dataset.window;paint()});
-root.querySelectorAll('[data-fe-preset]').forEach(button=>button.onclick=()=>{
- const key=button.dataset.fePreset,arr={demo:[.1,.5,.6],bias:[.65,0,0],gain:[0,.65,0],curve:[0,0,1.2],zero:[0,0,0]}[key];
- if(key==='demo'){el('s').value=532;el('d').value=.5}
- ;['b','g','c'].forEach((k,i)=>el(k).value=arr[i]);paint()
-});
-if('ResizeObserver'in window){let width=0;new ResizeObserver(()=>{if(width!==root.clientWidth){width=root.clientWidth;paint()}}).observe(root)}else window.addEventListener('resize',paint);
-paint();
-})();
-</script>
-</section>
-
-<section id="gms" hidden>
-<style>
-#gms{color:var(--text);font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums;min-width:0;--bluewash:#eaf1fa;--bluetext:#315d9b;--sub:#645f59}
-#gms [hidden]{display:none!important}
-#gms *{box-sizing:border-box}
-#gms .gmrow{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap}
-#gms .gmpanel{border:1px solid var(--line);background:var(--card);border-radius:clamp(20px,1.95vw,32px);padding:clamp(18px,1.6vw,27px);margin:0 0 clamp(12px,1.3vw,22px);box-shadow:0 3px 14px #4e3b2104}
-#gms h2{color:var(--text);font-size:clamp(21px,1.6vw,27px);line-height:1.35;margin:0 0 4px;font-weight:670;letter-spacing:-.02em}
-#gms p{font-size:13px;margin:0;color:var(--sub);line-height:1.65}
-#gms .gmsnap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 18px;margin-top:18px}
-#gms .gmsnap span{font-size:12px;color:var(--sub)}
-#gms .gmsnap b{display:block;color:var(--text);font-weight:600;font-size:clamp(14px,1.03vw,17px);margin-top:3px}
-#gms .gmcopy{color:#865225;margin-top:15px;padding:9px 13px;background:#fbf1e7;border-radius:12px;font-size:13px}
-#gms .gmbtns{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#gms button{display:inline-flex;align-items:center;justify-content:center;min-height:35px;padding:8px 13px;background:var(--bg);color:var(--text);border:1px solid var(--line);font-size:13px;font-weight:500;line-height:1.3;border-radius:11px;cursor:pointer;transition:background .15s,border-color .15s}
-#gms button:not(:disabled):hover{background:var(--pane);border-color:#cdc7be}
-#gms button[aria-pressed=true],#gms button[aria-pressed=true]:hover{border-color:#cbdbef;color:var(--bluetext);background:var(--bluewash);font-weight:620}
-#gms button:focus-visible,#gms summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
-#gms #gmSave{background:var(--text);color:var(--card);border-color:transparent;font-weight:600}
-#gms #gmSave:not(:disabled):hover{background:#46433e;color:white}
-#gms button:disabled{opacity:.48;cursor:default}
-#gms #gmStatus{font-size:13px;color:var(--bluetext);white-space:nowrap;font-weight:550}
-#gms:has(.gmfield.invalid) #gmStatus{color:#aa3c32}
-#gms .gmcolumns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px clamp(17px,1.9vw,31px)}
-#gms .gmgroup{min-width:0}
-#gms .gmfield,#gms .gmcoltitle{display:grid;align-items:center;grid-template-columns:minmax(64px,1fr) minmax(70px,1.1fr) minmax(54px,.9fr);gap:5px;height:35px;text-align:right;font-size:12px;margin:0;color:var(--sub)}
-#gms .gmcoltitle span:nth-child(2){padding-right:7px}
-#gms .gmfield{font-family:var(--num,ui-monospace,monospace);font-variant-numeric:tabular-nums;border-top:1px solid #eeebe6}
-#gms .gmfield b,#gms .gmcoltitle span:first-child{text-align:left;font-weight:500}
-#gms .gmfield b{color:var(--text);font-size:12px}
-#gms .gmfield input{font:inherit;background:#f6f4f0;border:1px solid transparent;box-shadow:none;border-radius:7px;min-width:0;width:100%;height:28px;min-height:0;padding:2px 6px;text-align:right;color:var(--text);margin:0;appearance:textfield;outline:none}
-#gms .gmfield input:hover{border-color:#d6d1c9}
-#gms .gmfield input:focus{border-color:#799acc;box-shadow:0 0 0 2px #e6eefb;background:#fff;color:var(--bluetext)}
-#gms .gmfield output{font:inherit;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
-#gms .gmfield.changed output,#gms .gmfield.changed b{color:#91541f}
-#gms .gmfield.changed input:not(:focus){background:#fbf1e7;color:#76421b}
-#gms .gmfield.invalid input{background:#fdf0ed;border-color:#c5584c;color:#aa3c32}
-#gms .gmfield.invalid output{color:#aa3c32}
-#gms .gmcaption{margin:16px 0 3px;color:var(--sub);font-size:13px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
-#gms .gmcaption b{font-weight:600;color:var(--text)}
-#gms #gmHint{font-size:13px;padding-top:12px;color:var(--sub);min-height:30px}
-#gms details{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
-#gms summary{font-size:13px;color:var(--bluetext);cursor:pointer;font-weight:550}
-#gms details p{margin-top:7px}
-@media(min-width:1400px){#gms .gmfield,#gms .gmfield b{font-size:13px}#gms .gmfield{height:38px}}
-@media(max-width:1080px){#gms .gmcolumns{grid-template-columns:repeat(2,minmax(0,1fr))}#gms .gmsnap{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:650px){#gms .gmpanel{padding:14px;border-radius:18px}#gms .gmsnap{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#gms .gmcolumns{grid-template-columns:minmax(0,1fr)}#gms .gmfield{height:42px}#gms .gmfield input{font-size:16px;height:34px}#gms #gmTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}#gms button{min-height:38px;padding-inline:8px}#gms .gmfield b,#gms .gmfield output{font-size:13px}#gms .gmcaption{font-size:12px}}
-@media(max-width:375px){#gms button{font-size:12px;padding-inline:6px}#gms .gmsnap b{font-size:13px}}
-</style>
-<div class="gmpanel">
-<div class="gmrow"><div><h2>GMS 参数记录</h2><p>GIF Quantum ER　/　GMS 3.22.1461.0　/　Filter Control Service</p></div><div class="gmbtns"><button type="button" id="gmRestore">恢复全部</button><button type="button" id="gmSave">导出记录 .txt</button></div></div>
-<div class="gmsnap"><span>加速电压 · 模式<b>200 kV · STEM</b></span><span>相机 · 谱模式<b>US1000 · EELS</b></span><span>色散<b>0.250 eV/ch</b></span><span>入口光阑<b>5 mm · Hi-SNR</b></span><span>能量损失<b>0 eV</b></span><span>狭缝 · 设定宽度<b>退出 · 100 eV</b></span></div>
-<p class="gmcopy">公开教学版的 85 个记录字段均从示例零值开始，不代表仪器的实际设置。服务字段的单位、极性与响应未标定，不能照抄到仪器。改动仅供对照，不会改变仿真或连接设备。</p>
-</div>
-<div class="gmpanel">
-<div class="gmrow"><div class="gmbtns" id="gmTabs" role="group" aria-label="服务面板"></div><span id="gmStatus" role="status"></span></div>
-<div class="gmcaption"><b id="gmPage"></b><span>Δ = 草稿 − 示例值　·　切页保留，刷新清空</span></div>
-<div id="gmPages"></div>
-<div id="gmHint" aria-live="polite"></div>
-<details><summary>照片索引与字段说明</summary>
-<p>IMG_4402–4403 是同一张狭缝前透镜表水平滚动后的两个视图。OX、OY、DCX、DCY 是这里的实际标签。仅凭截图无法判定它们与模拟中的 OC、OS、DC、DS 如何对应。字段末尾数字为原始编号，不能据此推断像差阶数。</p>
-<p>IMG_4404 为狭缝前像差页，4405 为狭缝后像差页，4406 为狭缝后透镜页。主面板显示 Spectroscopy、Reduction None、Shift −0.0 eV、Adjust 0.0 eV、Drift Tube 开启 0.0 eV、Wobble 关闭 0.0 eV。狭缝未插入，100 eV 只是宽度设定。</p>
-<p>IMG_4407–4408 为分析和调校菜单，分别列出聚焦、高阶像差、居中、色散与谱高等功能。4409–4410 为相机和探测器菜单。4411 显示 SCANNING、×10k、CL 20 mm、US1000 与 Tune GIF 面板。4412–4413 为滤波及相机检查菜单，4415 为 GMS 版本。照片未提供响应矩阵或可靠的可调上下限。</p>
-</details>
-</div>
-<script>
-(()=>{
-const root=document.getElementById('gms'),g=id=>root.querySelector('#'+id),base={"preLens":{"FX1":0,"FX2":0,"FX3":0,"FX4":0,"FY1":0,"FY2":0,"FY3":0,"FY4":0,"SX1":0,"SX2":0,"SX3":0,"SX4":0,"SY1":0,"SY2":0,"SY3":0,"SY4":0,"OX1":0,"OX2":0,"OX3":0,"OX4":0,"OY1":0,"OY2":0,"OY3":0,"OY4":0,"DCX1":0,"DCX2":0,"DCX3":0,"DCX4":0,"DCY1":0,"DCY2":0,"DCY3":0,"DCY4":0,"AX1":0,"AX2":0,"AX3":0,"AX4":0,"AY1":0,"AY2":0,"AY3":0,"AY4":0,"ACCompA":0,"ACCompB":0},"preAberration":{"DOX1":0},"postLens":{"Q1":0,"Q2":0,"Q3":0,"Q4":0,"Q5":0,"Q1Y":0,"Q2Y":0,"Q3Y":0,"Q4Y":0,"Q5Y":0,"D1X":0,"D2X":0,"D3X":0,"D4X":0,"D5X":0,"D1Y":0,"D2Y":0,"D3Y":0,"D4Y":0,"D5Y":0,"DeltaD1X":0,"DeltaES":0,"DeltaD5X":0,"DeltaD5Y":0},"postAberration":{"S1":0,"S2":0,"S3":0,"S4":0,"S5":0,"S1R":0,"S2R":0,"S3R":0,"S4R":0,"S5R":0,"DO3":0,"O1":0,"O2":0,"O3":0,"O4":0,"O5":0,"DC3":0,"O1R":0}};
-const pages=[
- ['preLens','狭缝前 · 透镜','Pre-Slit Lens Setup','4402–4403',[[...Object.keys(base.preLens).filter(k=>k.endsWith('1')),'ACCompA'],[...Object.keys(base.preLens).filter(k=>k.endsWith('2')),'ACCompB'],Object.keys(base.preLens).filter(k=>k.endsWith('3')),Object.keys(base.preLens).filter(k=>k.endsWith('4'))]],
- ['preAberration','狭缝前 · 像差','Pre-Slit Aberrations Lens Setup','4404',[['DOX1']]],
- ['postLens','狭缝后 · 透镜','Post-Slit Lens Setup','4406',[['Q1','Q2','Q3','Q4','Q5','DeltaD1X'],['Q1Y','Q2Y','Q3Y','Q4Y','Q5Y','DeltaES'],['D1X','D2X','D3X','D4X','D5X','DeltaD5X'],['D1Y','D2Y','D3Y','D4Y','D5Y','DeltaD5Y']]],
- ['postAberration','狭缝后 · 像差','Post-Slit Aberrations Lens Setup','4405',[['S1','S2','S3','S4','S5'],['S1R','S2R','S3R','S4R','S5R'],['DO3','O1','O2','O3','O4','O5'],['DC3','O1R']]]];
-const fields=[],tabs=[],panes=[],format=n=>Number.isInteger(n)?n.toFixed(1):String(n),signed=n=>(n>0?'+':'')+String(+n.toPrecision(10));
-let previous=null,active=0;
-function select(i){active=i;tabs.forEach((t,j)=>{t.setAttribute('aria-pressed',String(i===j));panes[j].hidden=i!==j});g('gmPage').textContent=pages[i][2]+'　/　IMG_'+pages[i][3];g('gmHint').textContent='选中数值查看示例基准。按 Esc 恢复该项。'+(i===1?' 此照片只显示 DOX1。':i===2?' Setup Energy 与 Energy 均为 200.0 keV，Dispersion 为 0.250 eV/Pixel。':'')}
-function sync(){
- const invalid=fields.filter(f=>f.invalid),changed=fields.filter(f=>!f.invalid&&f.diff!==0);
- g('gmStatus').textContent=invalid.length?'待检查 '+invalid.length+' 项 · '+invalid[0].name:'已改 '+changed.length+' / '+fields.length+' 项';
- g('gmRestore').disabled=!(changed.length||invalid.length||previous);g('gmSave').disabled=!!invalid.length;
- g('gmRestore').textContent=previous?'撤销恢复':'恢复全部';
- tabs.forEach((t,i)=>{const a=fields.filter(f=>f.i===i&&(f.invalid||f.diff!==0));t.textContent=pages[i][1]+(a.length?' · '+a.length:'')})
-}
-function update(f){const val=f.input.value.trim().replace('−','-'),x=Number(val);f.invalid=!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(val)||!Number.isFinite(x);f.diff=f.invalid?0:x-f.initial;
- f.row.classList.toggle('changed',f.diff!==0);f.row.classList.toggle('invalid',f.invalid);f.input.setAttribute('aria-invalid',String(f.invalid));f.out.textContent=f.invalid?'检查':f.diff===0?'—':signed(f.diff);f.out.title=f.out.textContent}
-pages.forEach(([key,name,label,photo,groups],i)=>{
- const btn=document.createElement('button');btn.type='button';btn.textContent=name;btn.onclick=()=>select(i);g('gmTabs').append(btn);tabs.push(btn);const pane=document.createElement('div');pane.className='gmcolumns';panes.push(pane);g('gmPages').append(pane);
- groups.forEach(names=>{const col=document.createElement('div');col.className='gmgroup';col.innerHTML='<div class="gmcoltitle"><span>字段</span><span>草稿</span><span>Δ</span></div>';pane.append(col);
- names.forEach(n=>{const row=document.createElement('div');row.className='gmfield';row.innerHTML='<b>'+n+'</b><input type="text" spellcheck="false" autocomplete="off" aria-label="'+label+' '+n+'"><output></output>';col.append(row);
- const input=row.querySelector('input'),initial=base[key][n],f={input,initial,name:n,i,row,out:row.querySelector('output')};fields.push(f);input.value=format(initial);input.title='示例值 '+format(initial);input.onfocus=()=>{g('gmHint').textContent=n+'　示例值 '+format(initial)+'　·　按 Esc 恢复此项';input.select()};
- input.oninput=()=>{previous=null;update(f);sync()};input.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape'){input.value=format(initial);input.oninput();input.select()}if(e.key==='Enter')input.blur()};update(f)
- })})
-});
-g('gmRestore').onclick=()=>{let restore=previous;previous=restore?null:fields.map(f=>f.input.value);fields.forEach((f,i)=>{f.input.value=restore?restore[i]:format(f.initial);update(f)});sync();select(active)};
-g('gmSave').onclick=()=>{if(fields.some(f=>f.invalid))return;const lines=['GMS 服务面板对照草稿　'+new Date().toLocaleString(),'GIF Quantum ER · GMS 3.22.1461.0 · 200 kV · 0.250 eV/ch · 5 mm · Slit Out','仅供教学记录，未标定，不能作为仪器设置。','面板\t照片编号\t字段\t示例值\t草稿\t差值',...fields.map(f=>[pages[f.i][2],pages[f.i][3],f.name,format(f.initial),f.input.value.trim(),signed(f.diff)].join('\t'))];const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\n')],{type:'text/plain;charset=utf-8'}));a.download='GMS_参数对照_'+Date.now()+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
-select(0);sync();
-})();
-</script>
-</section>
-
+<section id="atlas" hidden aria-label="八项像差图谱"></section>
 </main>
 <dialog id="dlg"><div class="dtop zrow"><h2 id="ttl"></h2><button id="close" aria-label="关闭">关闭 ×</button></div><div class="dbody" id="body"></div></dialog>
 <div id="toast" role="status" hidden></div>
 <template id="manual"><h3>第一轮，试着把亮带拉直</h3>
 <p>右上角的调节图标可以打开案例、A/B 对照、TRANSPORT 和采集设置。先从「混合 · 斜线与弧形」开始。先存为参照，选 FY，在二维 ZLP 上向下拖，让上下峰心靠近。再选 SX，向左拖，减小弧度。转到 FX、SY，观察中心和两端的宽度。用「试探 ± 一步」比较同样大小的两个改动。</p>
 <p>在旋钮中心上下拖动，或沿外圈旋转。按住 Shift 可细调，双击旋钮归零。选中旋钮后滚轮、方向键都能按步长调节。数字可以直接编辑。点击旋钮名或按 1、2、3、4 切组。手机默认采用一屏布局。点旋钮或名称切换调节项，点当前项两侧的 − 和 + 微调。点中间的名称可查看像差说明和测量详情。点顶部「大图」可放大图谱，再点「一屏」收回。二维图上向右或向上为增加，按住 Shift 开始拖动可降低灵敏度。方向键控制同一对，Shift ＋ 方向键按 0.01 微调。长按加减连续调节，数值框可直接输入，双击旋钮名归零。⌘ / Ctrl ＋ Z 撤销，加 Shift 重做。选中旋钮或滑块时方向键只调该项。</p>
-<p>「存为参照」在积分谱上加入橙色虚线。按「交换 A/B」比较两套采集与调焦参数，再按一次切回。调节菜单里的缩放按钮 只改横轴视野。曲线各按自身峰高归一。存图会导出带读数和模型参数的 PNG。刷新页面会清空练习与 GMS 草稿。</p>
-<h3>盲调训练</h3><p>每道题先藏起一组残差，旋钮显示你的补偿量。盲调固定采集条件，不能靠缩小光阑过关。评分按入口圆盘上能量偏差的标准差，降到 0.025 eV 以内即通过。这是游戏目标，不是实机验收标准。点击「重新尝试」保留原题，「下一题」重新抽取。自由调焦和盲调各自保留进度。</p>
+<p>「存为参照」在积分谱上加入橙色虚线。按「交换 A/B」比较两套采集与调焦参数，再按一次切回。调节菜单里的缩放按钮只改横轴视野。曲线各按自身峰高归一。存图会导出带读数和模型参数的 PNG。刷新页面会清空练习进度。</p>
+<h3>盲调训练</h3><p>每道题先藏起一组残差，旋钮显示你的补偿量。盲调固定采集条件，不能靠缩小光阑过关。评分按入口圆盘上能量偏差的标准差，降到 0.025 eV 以内即通过。这一阈值仅用于练习评分。点击「重新尝试」保留原题，「下一题」重新抽取。自由调焦和盲调各自保留进度。</p>
+<h3>像差图谱</h3><p>从左到右比较负残差、归零、正残差。点击任一小图，载入自由调焦。可通过撤销回到原来的参数。图谱页的「存图」会导出当前视图的八项对照图。</p>
 <h3>怎样读这三幅图</h3><p><b>等色图</b> 显示相同入射能量的电子从光阑不同部位进入产生的相对能量偏差。雾蓝为负，奶白为零，杏橙为正。图例与圆孔共用同一套颜色映射，范围自动变化。等高线间隔为色标正端的四分之一。<b>二维 ZLP</b> 横轴是能量损失（eV），纵轴是归一化的非色散谱高，正方向向上。每一行的亮度分布是一条谱。<b>全高积分谱</b> 把所有行的线性强度相加，再作显示变换。</p>
 <p>FWHM 在主峰两侧最近的半高交点之间作线性插值。90% 信号宽度取累计信号第 95 与第 5 百分位之差，通道内按均匀分布估计。质心取全谱强度加权平均。对数纵轴下限为峰高的千分之一。理想对照保留当前源宽、相机、漂移与采样，去掉所有像差和整体偏移。取样太粗时读数可能随通道相位跳动。</p>
 <h3>计算假设与单位</h3>
 <p>用均匀圆孔采样，u、v 是归一化横纵角，半径假设与入口光阑直径成正比，5 mm 时半径为 1。令 <code>ΔE = Σ cᵢ fᵢ(u,v)</code>，各基函数见选中项。普通横向项系数 1 对应 1 eV 乘以相应多项式。模拟值是示例幅度，不代表线圈电流或实机步长。</p>
 <p>每条射线叠加高斯源宽、漂移 σ 和相机 σ（ch 乘色散），方差相加，再用高斯分布的通道区间积分得到读数。入射能量偏差 ε 在小范围内近似正比于相对动量偏差 δ，T126 在模型中增加 0.6 c u ε，T324 让归一化谱高从 v/r 变成 (v + 0.48 c u v)/r，r 为圆孔半径。T166 采用额外能量位移 0.5 c ε² / eV，在通道积分前计算变形后的源分布。三项的缩放系数均为示例。谱高按孔径归一，未模拟亮度损失、空间不均匀照明、磁滞、样品散射、非高斯源尾或真实光路耦合。颗粒只影响显示。</p>
-<p>调焦与 TRANSPORT 两组项会叠加，并非相互独立。例如 SX = T122 − T144 对应的基函数，SY = 2uv。仅调 T324 时全高积分谱保持不变。整体移动和源展宽不进入等色图。Fe 页单独演示能量标定误差，内置参数均为假设。</p>
-<h3>与 GMS 的关系及依据</h3>
-<p>照片 IMG_4402–4415（共 13 张）显示 200 kV、0.250 eV/ch、5 mm、狭缝未插入。GMS 服务页有四组 OX、OY、DCX、DCY 等标签，照片没有标定它们与 OC、OS、DC、DS 的对应关系。后四项按复数 (u+iv) 的三、四次幂取实部、虚部，是候选模型。未用服务读数反推光路。模拟器不连接设备。</p>
-<p><a href="https://www.eels.info/Solutions/Spectroscopy/Focus-the-Spectrometer" target="_blank" rel="noopener">Gatan 原厂聚焦说明</a> 明列 FX、FY、SX、SY。<a href="https://patents.google.com/patent/US5798524A/en" target="_blank" rel="noopener">专利 US5798524A 图 9、11</a> 与 <a href="https://arxiv.org/pdf/2302.12922#page=23" target="_blank" rel="noopener">Guo 与 Lupini 图 3</a> 用于对照低阶项。<a href="https://www.sciencedirect.com/science/article/pii/S0304399110000124" target="_blank" rel="noopener">Gubbens 等表 1 及图 3</a> 的五阶记号有差别，两种写法在这里分列。<a href="https://www.nature.com/articles/s41598-017-07709-4#Tab1" target="_blank" rel="noopener">Hart 等图 2 与表 1</a> 可看采样影响。<a href="https://eprints.gla.ac.uk/219250/1/219250.pdf#page=5" target="_blank" rel="noopener">Webster 等图 2–3</a> 可看换窗与色散误差。仅这些链接需联网。</p></template>
+<p>调焦与 TRANSPORT 两组项会叠加，并非相互独立。例如 SX = T122 − T144 对应的基函数，SY = 2uv。仅调 T324 时全高积分谱保持不变。整体移动和源展宽不进入等色图。</p>
+<h3>模型与参考资料</h3>
+<p>OC、OS、DC、DS 分别取 (u + iv)³ 和 (u + iv)⁴ 的实部、虚部。三阶与四阶为候选模型，实机的控制方向、步长与耦合关系需要独立标定。</p>
+<p><a href="https://www.eels.info/Solutions/Spectroscopy/Focus-the-Spectrometer" target="_blank" rel="noopener">Gatan 原厂聚焦说明</a> 明列 FX、FY、SX、SY。<a href="https://patents.google.com/patent/US5798524A/en" target="_blank" rel="noopener">专利 US5798524A 图 9、11</a> 与 <a href="https://arxiv.org/pdf/2302.12922#page=23" target="_blank" rel="noopener">Guo 与 Lupini 图 3</a> 用于对照低阶项。<a href="https://www.sciencedirect.com/science/article/pii/S0304399110000124" target="_blank" rel="noopener">Gubbens 等表 1 及图 3</a> 的五阶记号有差别，两种写法在这里分列。<a href="https://www.nature.com/articles/s41598-017-07709-4#Tab1" target="_blank" rel="noopener">Hart 等图 2 与表 1</a> 可看采样影响。仅这些链接需联网。</p></template>
+<script src="../atlas.js"></script>
 <script>
 (()=>{
 
@@ -683,7 +468,7 @@ const modes=[
 ['V12244','四阶混合','u²v²','沿两条坐标轴为零，对角方向有同号偏差。'],
 ['W122244','五阶混合','u³v²','Gubbens 论文正文和图 3 的写法。只有角度依赖，不含动量偏差。'],
 ['W124444','五阶混合','uv⁴','Gubbens 表 1 的另一写法。为避免混淆，这里把这两个五阶项分列。'],
-['T166','纯动量二次项','δ²','使源能量分布发生非线性变形，观察正负反号的峰尾与质心。此项与 T126 的角度耦合不同，不是 Fe 页的标定系数。']];
+['T166','纯动量二次项','δ²','使源能量分布发生非线性变形，观察正负反号的峰尾与质心。此项只依赖能量偏差。']];
 const N=modes.length,blank=()=>Array(N).fill(0),start=()=>({c:blank(),d:.05,D:5,source:.30,psf:.7,shift:0,drift:0}),mixed=[.17,.43,.57,-.15,0,0,0,0],makeState=()=>{let s=start();s.c.splice(0,8,...mixed);return s};
 let s=makeState(),secret=blank(),blind=false,active=1,tab='knobs',z=1.6,logScale=false,contours=false,grain=true,gamma=.58,ref=null,hist=[],future=[],solution=false,mode='free',free=null,session=null,initial=0,steps=0,frame=null,result=null,ideal=null,refR=null,caseName='mixed',lastMsg='',timer,raf=0;
 const copy=o=>JSON.parse(JSON.stringify(o)),eff=()=>s.c.map((v,i)=>v+secret[i]),effective=()=>({...s,c:eff()});
@@ -950,7 +735,7 @@ for(const [mobile,source] of [['isolate','only'],['invert','flip'],['zeroOne','s
 $('explain').onclick=()=>{
  const [key,what,formula,desc]=modes[active];
  const order=['一阶','二阶','三阶 · 候选模型','四阶 · 候选模型'][active>>1];
- openBox(key+' · '+what,'<p><b>'+order+'</b>　<code>'+formula+'</code></p><p>'+desc+'</p><h3>本次测量</h3><p>'+$('channels').textContent+'<br>'+$('offset').textContent+' eV　·　'+$('base').textContent+' eV</p><p>'+$('status').textContent+'</p><h3>手机调节</h3><p>上滑旋钮增大，下滑减小，双击归零。点选旋钮后，用名称两侧的 − 和 + 微调。点「大图」看细节，点「一屏」返回。</p><p>离线教学模型，高阶名称和极性待实机验证。数值不能直接写入 GMS。</p><div class="zgroup"><button id="infoTools">案例与高级调节</button><button id="infoSources">计算方法与来源</button></div>');
+ openBox(key+' · '+what,'<p><b>'+order+'</b>　<code>'+formula+'</code></p><p>'+desc+'</p><h3>本次测量</h3><p>'+$('channels').textContent+'<br>'+$('offset').textContent+' eV　·　'+$('base').textContent+' eV</p><p>'+$('status').textContent+'</p><h3>手机调节</h3><p>上滑旋钮增大，下滑减小，双击归零。点选旋钮后，用名称两侧的 − 和 + 微调。点「大图」看细节，点「一屏」返回。</p><p>离线教学模型，高阶名称和极性待实机验证。数值仅供练习。</p><div class="zgroup"><button id="infoTools">案例与高级调节</button><button id="infoSources">计算方法与来源</button></div>');
  $('infoTools').onclick=()=>{$('dlg').close();$('moreTools').click()};
  $('infoSources').onclick=()=>{$('dlg').close();$('principle').click()};
 };
@@ -1032,9 +817,17 @@ function sync(){
  $('log').classList.toggle('lit',logScale);$('mask').classList.toggle('lit',contours);$('preset').value=caseName;
  $('plus').disabled=z<=.4;$('minus').disabled=z>=25.6;stateUI();draw()
 }
-const record=()=>({s:copy(s),name:caseName,ref:ref?copy(ref):null});
+const record=()=>({s:copy(s),name:caseName,ref:ref?copy(ref):null,z,active});
 function save(){hist.push(record());if(hist.length>120)hist.shift();future=[]}
-function load(v){s=v.s;caseName=v.name;ref=v.ref;refR=ref?sim(ref):null;sync()}
+function load(v) {
+  s = v.s;
+  z = v.z;
+  caseName = v.name;
+  ref = v.ref;
+  refR = ref ? sim(ref) : null;
+  if ((tab === 'knobs' && v.active < 8) || (tab === 'coeff' && v.active >= 8)) active = v.active;
+  sync();
+}
 function back(redo=false){let a=redo?future:hist,b=redo?hist:future;if(!a.length)return;b.push(record());load(a.pop())}
 function setVal(i,v){s.c[i]=rnd(cap(v,-1,1));active=i;caseName='custom';sync()}
 function step(i,dir,mul=1){setVal(i,s.c[i]+dir*+$('step').value*mul)}
@@ -1083,21 +876,40 @@ function challenge(){
  for(let i=0;i<n;i++)secret[i]=rnd((Math.random()<.5?-1:1)*(.18+.05*Math.floor(Math.random()*9)));
  initial=sim(effective()).rms;$('reveal').textContent='揭晓答案';tune('knobs')
 }
-function go(k){
- if(mode!==k){
-  $('toast').hidden=true;
-  if(mode==='free')free=mem();if(mode==='blind')session=mem();
-  mode=k;blind=k==='blind';
-  $('focus').hidden=!['free','blind'].includes(k);$('gms').hidden=k!=='gms';$('fe').hidden=k!=='fe';
-  $('snap').hidden=$('focus').hidden;$('train').hidden=!blind;$('cases').hidden=blind;
-  $('resetLabel').textContent=blind?'重新尝试':'归零';$('options').hidden=$('focus').hidden;panel(false);
-  qa('#rt button').forEach(b=>b.disabled=blind&&b.dataset.tab!=='knobs');
-  for(let id of ['disp','ap','center','photo'])$(id).disabled=blind;
-  if(blind){if(session)restore(session);else challenge();$('reveal').textContent=solution?'隐藏答案':'揭晓答案'}
-  else if(k==='free')restore(free);
-  pocketSync();if(k==='fe')window.paintFe();if(k==='free'&&tab!=='knobs')panel(true);
-  qa('#tabs button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.go===k)));window.scrollTo(0,0);draw()
- }
+function go(k) {
+  if (mode === k) return;
+  if (mode === 'atlas') atlas.leave();
+  $('toast').hidden = true;
+  if (mode === 'free') free = mem();
+  if (mode === 'blind') session = mem();
+  mode = k;
+  blind = k === 'blind';
+  const reading = k === 'atlas';
+  $('focus').hidden = reading;
+  $('atlas').hidden = !reading;
+  document.documentElement.classList.toggle('atlas-open', reading);
+  $('train').hidden = !blind;
+  $('cases').hidden = blind;
+  $('resetLabel').textContent = blind ? '重新尝试' : '归零';
+  $('options').hidden = reading;
+  $('snap').title = reading ? '存为八项对照图' : '保存当前图谱';
+  panel(false);
+  qa('#rt button').forEach(button => button.disabled = blind && button.dataset.tab !== 'knobs');
+  for (const id of ['disp', 'ap', 'center', 'samplingExample']) $(id).disabled = blind;
+  if (blind) {
+    if (session) restore(session);
+    else challenge();
+    $('reveal').textContent = solution ? '隐藏答案' : '揭晓答案';
+  } else if (k === 'free') {
+    restore(free);
+    if (tab !== 'knobs') panel(true);
+  } else {
+    atlas.open();
+  }
+  pocketSync();
+  qa('#tabs button').forEach(button => button.setAttribute('aria-current', String(button.dataset.go === k)));
+  window.scrollTo(0, 0);
+  draw();
 }
 function probe(hint=false){
  let i=active;if(hint){let a=eff();i=a.slice(0,+$('difficulty').value).reduce((j,v,i)=>Math.abs(v)>Math.abs(a[j])?i:j,0);active=i;sync()}
@@ -1122,7 +934,7 @@ function wire(){
  $('log').onclick=()=>{logScale=!logScale;sync()};$('mask').onclick=()=>{contours=!contours;sync()};
  $('disp').onchange=e=>changeD(+e.target.value);$('ap').onchange=e=>{save();s.D=parseFloat(e.target.value);sync()};
  $('center').onclick=()=>{save();let o=effective();let a=sim(o);s.shift=cap(+(s.shift-a.mean).toFixed(3),-1.5,1.5);sync();msg('已按全谱质心移动零点，像差项保持不变。')};
- $('photo').onclick=()=>{save();s.d=.25;s.D=5;z=3.2;sync();msg('已采用照片中的 0.250 eV/ch 和 5 mm 光阑。其他条件仍为模拟。',3300)};
+ $('samplingExample').onclick=()=>{save();s.d=.25;s.D=5;z=3.2;sync();msg('已设为 0.250 eV/ch 和 5 mm 光阑。',3300)};
  $('only').onclick=()=>{let v=s.c[active];save();s.c=blank();setVal(active,v||.9)};
  $('singleZero').onclick=()=>{save();setVal(active,0)};$('flip').onclick=()=>{save();setVal(active,-s.c[active])};$('probe').onclick=()=>probe();
  $('difficulty').onchange=challenge;$('new').onclick=challenge;$('tip').onclick=()=>probe(true);$('reveal').onclick=()=>{solution=!solution;$('reveal').textContent=solution?'隐藏答案':'揭晓答案';sync()};
@@ -1143,15 +955,27 @@ function wire(){
 function openBox(title,html){$('ttl').textContent=title;$('body').innerHTML=html;$('dlg').showModal();$('dlg').scrollTop=0}
 $('close').onclick=()=>$('dlg').close();
 $('help').onclick=$('principle').onclick=()=>openBox('ZLP Focus　·　使用说明与模型',$('manual').innerHTML);
-$('gallery').onclick=()=>{
- openBox('单项图例　·　选择一项试调','<p>负残差、无残差、正残差依次排列。以 5 mm、0.025 eV/ch、±0.9 的教学幅度展示。点击载入正残差，并采用图例的采集条件。高阶四项是候选模型。</p><div class="gallery">'+modes.slice(0,8).map(([k,t],i)=>'<button id="ex'+i+'"><b>'+k+'　'+t+'</b><canvas role="img" aria-label="'+k+' 负、零和正残差"></canvas><label>−0.90　　　 0　　　+0.90</label></button>').join('')+'</div>');
- for(let i=0;i<8;i++){
-  let b=$('ex'+i),cv=b.querySelector('canvas'),g=cv.getContext('2d');cv.width=624;cv.height=210;
-  for(let f=0;f<3;f++){let tmp=document.createElement('canvas');tmp.style.cssText='position:fixed;top:-1000px;width:204px;height:210px';document.body.appendChild(tmp);let o=start();o.d=.025;o.c[i]=(f-1)*.9;raster(tmp,sim(o,106,88),1.35,true);g.drawImage(tmp,f*210,0,204,210);tmp.remove()}
-  b.onclick=()=>{$('dlg').close();preset(String(i));s={...start(),c:s.c,d:.025};z=1.6;sync()}
+const atlas = createZlpAtlas({
+  root: $('atlas'), modes, start, sim, val, palette, showDialog: openBox, notify: msg,
+  loadExample(index, example, span) {
+    go('free');
+    save();
+    s = example;
+    active = index;
+    z = span;
+    caseName = s.c[index] === 0 ? 'zero' : s.c[index] === .9 ? String(index) : 'custom';
+    panel(false);
+    tune('knobs');
+    $('dial' + index).focus({preventScroll: true});
+    msg('已载入 ' + modes[index][0] + ' ' + sg(s.c[index]) + '　·　撤销可恢复原设置', 1600);
+  }
+});
+$('gallery').onclick = () => go('atlas');
+$('snap').onclick = () => {
+ if (mode === 'atlas') {
+   atlas.exportSheet();
+   return;
  }
-};
-$('snap').onclick=()=>{
  refresh();let cv=document.createElement('canvas');cv.width=1740;cv.height=1410;let g=cv.getContext('2d');g.scale(2,2);
  g.fillStyle='#faf8f4';g.fillRect(0,0,870,705);
  label(g,'ZLP Focus   /   HF5000   ·   GIF Quantum ER 965',24,36,mint,19,'left');label(g,blind?'盲调训练 · 补偿量':'自由调焦 · 模型残差',846,36,muted,13,'right');
@@ -1164,9 +988,10 @@ $('snap').onclick=()=>{
  label(g,'全高积分谱 · '+(logScale?'对数':'线性')+'　蓝色为当前，灰色为无像差'+(ref?'，橙色为 A/B 参照':''),25,530,muted,12,'left');
  label(g,s.d.toFixed(3)+' eV/ch   '+s.D+' mm   源宽 '+s.source.toFixed(2)+' eV   PSF σ '+s.psf+' ch   漂移 σ '+s.drift+' eV   零点 '+sg(s.shift,3)+' eV',24,558,'#312e2b',13,'left');
  for(let row=0;row<4;row++)label(g,s.c.slice(row*6,row*6+6).map((v,j)=>modes[j+row*6][0]+' '+sg(v)).join('    '),24,585+row*21,'#4f4a44',13,'left');
- label(g,'几何投影教学模型  /  高阶为候选项  /  非实测数据，数值不可直接写入 GMS',24,685,gold,12,'left');
+ label(g,'几何投影教学模型  /  高阶为候选项  /  数值仅供练习',24,685,gold,12,'left');
  let a=document.createElement('a');a.download='ZLP_Focus_'+Date.now()+'.png';a.href=cv.toDataURL();a.click()
 };
 install();wire();tune('knobs');refresh();
+if (atlas.requested) go('atlas');
 })();
 </script><script>(()=>{const d=document.querySelector('.versionPick');document.addEventListener('pointerdown',e=>{if(!d.contains(e.target))d.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}})})();</script></body></html>
